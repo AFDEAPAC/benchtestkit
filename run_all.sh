@@ -23,62 +23,62 @@ run_regression() {
 # allreduce test
 echo -e "[+] Allreduce test start"
 cd "${current_dir%/}/allreduce_test"
-bash run_test.sh
+bash run_test.sh 2>&1 | tee run_test.log
 run_regression "Allreduce"
 echo -e "[-] Allreduce test end\n"
 
 # alltoall test
 echo -e "[+] Alltoall test start"
 cd "${current_dir%/}/alltoall_test"
-bash run_test.sh
+bash run_test.sh 2>&1 | tee run_test.log
 run_regression "Alltoall"
 echo -e "[-] Alltoall test end\n"
 
-# flash attension test
+# Flash attention test
 echo -e "[+] Flash attention test start"
 cd "${current_dir%/}/fa"
-bash run_test.sh
+bash run_test.sh 2>&1 | tee run_test.log
 run_regression "Flash attention"
 echo -e "[-] Flash attention test end\n"
 
-# peak gemm test
-echo -e "[+] Peak gemm test start"
+# Gemm peak test
+echo -e "[+] Gemm peak test start"
 cd "${current_dir%/}/gemm_peak_test"
-bash run_test.sh
+bash run_test.sh 2>&1 | tee run_test.log
 run_regression "Peak gemm"
-echo -e "[-] Peak gemm test end\n"
+echo -e "[-] Gemm peak test end\n"
 
 # gemm test
 echo -e "[+] Gemm test start"
 cd "${current_dir%/}/gemm_test"
-bash run_test.sh
+bash run_test.sh 2>&1 | tee run_test.log
 run_regression "Gemm"
 echo -e "[-] Gemm test end\n"
 
-# hbm test
+# hHBM bandwidth test
 echo -e "[+] HBM bandwidth test start"
 cd "${current_dir%/}/hbm_bandwidth"
-bash run_test.sh
+bash run_test.sh 2>&1 | tee run_test.log
 run_regression "HBM bandwidth"
 echo -e "[-] HBM bandwidth test end\n"
 
-# p2p bandwidth test
+# P2P bandwidth test
 echo -e "[+] P2P bandwidth test start"
 cd "${current_dir%/}/p2p_bandwidth"
-bash run_test.sh
+bash run_test.sh 2>&1 | tee run_test.log
 run_regression "P2P bandwidth"
 echo -e "[-] P2P bandwidth test end\n"
 
-# paged attension test
+# Paged attention test
 echo -e "[+] Paged attention test start"
-cd "${current_dir%/}/pa"
-bash run_test.sh
+cd "${current_dir%/}/pa_fiexed"
+bash run_test.sh 2>&1 | tee run_test.log
 run_regression "Paged attention"
 echo -e "[-] Paged attention test end\n"
 
-# pcie bandwidth test
+# PCIE bandwidth test
 echo -e "[+] PCIE bandwidth test start"
 cd "${current_dir%/}/pcie_bandwidth"
-bash run_test.sh
+bash run_test.sh 2>&1 | tee run_test.log
 run_regression "PCIE bandwidth"
 echo -e "[-] PCIE bandwidth test end\n"
