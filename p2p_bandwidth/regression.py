@@ -30,19 +30,15 @@ def compare_report_with_baseline(baselines):
             reader = csv.reader(csvfile)
             baseline_rows = list(reader)
 
-        tflops_idx = 1
-        latency_idx = 2
+        bidirectional_p2p_bw_enable_idx = 5
         tflops_tolerance = 0.95
         for row_index, baseline_row in enumerate(baseline_rows):
             report_row = report_rows[row_index]
-            if row_index == 0 or len(baseline_row) <= latency_idx:
+            if row_index == 0 or len(baseline_row) <= bidirectional_p2p_bw_enable_idx:
                 continue
-
-            # TODO: re-design regression formula
-            if float(report_row[tflops_idx]) < float(baseline_row[tflops_idx]) * tflops_tolerance:
-                error_msgs.append("_".join(baseline_row[:tflops_idx]))
-            # if float(report_row[tflops_idx]) != float(baseline_row[tflops_idx]):
-            #     error_msgs.append("_".join(baseline_row[:tflops_idx]))
+            # TODO: check other bw values
+            if float(report_row[bidirectional_p2p_bw_enable_idx]) < float(baseline_row[bidirectional_p2p_bw_enable_idx]) * tflops_tolerance:
+                error_msgs.append("_".join(baseline_row[:bidirectional_p2p_bw_enable_idx]))
 
     if error_msgs:
         return 1, error_msgs

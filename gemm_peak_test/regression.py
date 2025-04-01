@@ -37,11 +37,8 @@ def compare_report_with_baseline(baselines):
             report_row = report_rows[row_index]
             if row_index == 0 or len(baseline_row) <= latency_idx:
                 continue
-            # print(f"{report_row[tflops_idx]} {baseline_row[tflops_idx]}")
             if float(report_row[tflops_idx]) < float(baseline_row[tflops_idx]) * tflops_tolerance:
                 error_msgs.append("_".join(baseline_row[:tflops_idx]))
-            # if float(report_row[tflops_idx]) != float(baseline_row[tflops_idx]):
-            #     error_msgs.append("_".join(baseline_row[:tflops_idx]))
 
     if error_msgs:
         return 1, error_msgs

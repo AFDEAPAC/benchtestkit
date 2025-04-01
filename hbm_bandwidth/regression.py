@@ -30,19 +30,15 @@ def compare_report_with_baseline(baselines):
             reader = csv.reader(csvfile)
             baseline_rows = list(reader)
 
-        avg_idx = 4
+        MB_avg_idx = 4
         bw_idx = 1
         tolerance = 0.95
         for row_index, baseline_row in enumerate(baseline_rows):
             report_row = report_rows[row_index]
-            if row_index == 0 or len(baseline_row) <= avg_idx:
+            if row_index == 0 or len(baseline_row) <= MB_avg_idx:
                 continue
-
-            # TODO: re-design regression formula
-            if float(report_row[avg_idx]) < float(baseline_row[avg_idx]) * tolerance:
+            if float(report_row[MB_avg_idx]) < float(baseline_row[MB_avg_idx]) * tolerance:
                 error_msgs.append("_".join(baseline_row[:bw_idx]))
-            # if float(report_row[avg_idx]) != float(baseline_row[avg_idx]):
-            #     error_msgs.append("_".join(baseline_row[:bw_idx]))
 
     if error_msgs:
         return 1, error_msgs

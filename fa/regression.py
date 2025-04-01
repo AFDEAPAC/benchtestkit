@@ -36,12 +36,8 @@ def compare_report_with_baseline(baselines):
             report_row = report_rows[row_index]
             if row_index == 0 or len(baseline_row) <= tflops_per_s:
                 continue
-
-            # TODO: re-design regression formula
             if float(report_row[tflops_per_s]) < float(baseline_row[tflops_per_s]) * tolerance:
                 error_msgs.append("_".join(baseline_row[:tflops_per_s]))
-            # if float(report_row[tflops_per_s]) != float(baseline_row[tflops_per_s]):
-            #     error_msgs.append("_".join(baseline_row[:tflops_per_s]))
 
     if error_msgs:
         return 1, error_msgs

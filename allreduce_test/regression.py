@@ -36,12 +36,8 @@ def compare_report_with_baseline(baselines):
             report_row = report_rows[row_index]
             if row_index == 0 or len(baseline_row) <= out_of_place_busbw_idx:
                 continue
-
-            # TODO: re-design regression formula
             if float(report_row[out_of_place_busbw_idx]) < float(baseline_row[out_of_place_busbw_idx]) * tolerance:
                 error_msgs.append("_".join(baseline_row[:out_of_place_busbw_idx]))
-            # if float(report_row[out_of_place_busbw_idx]) != float(baseline_row[out_of_place_busbw_idx]):
-            #     error_msgs.append("_".join(baseline_row[:out_of_place_busbw_idx]))
 
     if error_msgs:
         return 1, error_msgs
