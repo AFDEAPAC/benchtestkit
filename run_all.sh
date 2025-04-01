@@ -48,14 +48,7 @@ bash run_test.sh 2>&1 | tee run_test.log
 run_regression "Peak gemm"
 echo -e "[-] Gemm peak test end\n"
 
-# gemm test
-echo -e "[+] Gemm test start"
-cd "${current_dir%/}/gemm_test"
-bash run_test.sh 2>&1 | tee run_test.log
-run_regression "Gemm"
-echo -e "[-] Gemm test end\n"
-
-# hHBM bandwidth test
+# HBM bandwidth test
 echo -e "[+] HBM bandwidth test start"
 cd "${current_dir%/}/hbm_bandwidth"
 bash run_test.sh 2>&1 | tee run_test.log
@@ -71,7 +64,7 @@ echo -e "[-] P2P bandwidth test end\n"
 
 # Paged attention test
 echo -e "[+] Paged attention test start"
-cd "${current_dir%/}/pa_fiexed"
+cd "${current_dir%/}/pa_fixed"
 bash run_test.sh 2>&1 | tee run_test.log
 run_regression "Paged attention"
 echo -e "[-] Paged attention test end\n"
@@ -82,3 +75,10 @@ cd "${current_dir%/}/pcie_bandwidth"
 bash run_test.sh 2>&1 | tee run_test.log
 run_regression "PCIE bandwidth"
 echo -e "[-] PCIE bandwidth test end\n"
+
+# Gemm test
+echo -e "[+] Gemm test start"
+cd "${current_dir%/}/gemm_test"
+bash run_test.sh 2>&1 | tee run_test.log
+run_regression "Gemm"
+echo -e "[-] Gemm test end\n"

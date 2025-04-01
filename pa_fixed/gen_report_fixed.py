@@ -15,7 +15,7 @@ report_dir = "report"
 if not os.path.exists(report_dir):
     os.makedirs(report_dir)
 
-report_file_path = report_dir + "/report_fixed.csv"
+report_file_path = report_dir + "/report.csv"
 if os.path.exists(report_file_path):
     os.remove(report_file_path)
 
