@@ -1,0 +1,16 @@
+WARNING[XFORMERS]: xFormers can't load C++/CUDA extensions. xFormers was built for:
+    PyTorch 2.5.1+rocm6.3.0.lw with CUDA None (you have 2.5.1+rocm6.3.2.lw)
+    Python  3.10.12 (you have 3.10.0)
+  Please reinstall xformers (see https://github.com/facebookresearch/xformers#installing-xformers)
+  Memory-efficient attention, SwiGLU, sparse and more won't be available.
+  Set XFORMERS_MORE_DETAILS=1 for more details
+Raw output:
+### Flash2 fwd, b:1, h:16/16, s:8192/8192 d:128/128, causal:True, 3.084402900033941 ms, 89.12 TFLOPs/s, 
+### Flash2 fwd, b:1, h:32/32, s:8192/8192 d:128/128, causal:True, 5.903612400288694 ms, 93.12 TFLOPs/s, 
+### Flash2 fwd, b:1, h:32/4, s:8192/8192 d:128/128, causal:True, 5.909705833376696 ms, 93.03 TFLOPs/s, 
+### Flash2 fwd, b:1, h:52/4, s:8192/8192 d:128/128, causal:True, 9.496022266102955 ms, 94.08 TFLOPs/s, 
+### Flash2 fwd, b:1, h:16/2, s:8192/8192 d:128/128, causal:True, 3.063878366568436 ms, 89.72 TFLOPs/s, 
+### Flash2 fwd, b:1, h:26/2, s:8192/8192 d:128/128, causal:True, 4.860318165932161 ms, 91.90 TFLOPs/s, 
+### Flash2 fwd, b:1, h:8/1, s:8192/8192 d:128/128, causal:True, 1.6659091003627207 ms, 82.50 TFLOPs/s, 
+### Flash2 fwd, b:1, h:13/1, s:8192/8192 d:128/128, causal:True, 2.4752662662649527 ms, 90.23 TFLOPs/s, 
+Report saved to benchmark_flash_attention.xlsx

@@ -1,0 +1,23 @@
+BabelStream
+Version: 3.4
+Implementation: HIP
+Running kernels 100 times
+Precision: float
+Array size: 2684.4 MB (=2.7 GB)
+Total size: 8053.1 MB (=8.1 GB)
+elements per lane 4
+chunks per block 4
+block count 81920
+Using HIP device AMD Instinct MI308X
+Driver: 60342132
+pciBusID: 200
+Validation failed on sum. Error 0.000710522
+Sum was 2578811.25 but should be 2576980.25
+Function    MB/s        Min (MB/s)  Max         Average     
+Read        4802462.067 3528723.467 4802462.067 4166001.315 
+Write       2724212.095 2524606.447 2724212.095 2639218.251 
+Copy        3484130.590 3418298.340 3484130.590 3456229.537 
+Mul         3418013.210 3344483.689 3418013.210 3392899.306 
+Add         3673587.621 3241426.501 3673587.621 3403783.368 
+Triad       3691391.764 3275386.687 3691391.764 3434524.092 
+Dot         4035565.299 3918660.064 4035565.299 4004397.067 
