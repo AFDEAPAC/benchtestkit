@@ -1,0 +1,40 @@
+i8
+combination.csv
+False
+report.xlsx
+Executing: ./run_cmd.sh i8 combination.csv > test_i8.log
+i8
+combination.csv
+True
+report.xlsx
+Executing: ./run_cmd.sh i8 combination_flip.csv > test_i8_flip.log
+fp8
+combination.csv
+False
+report.xlsx
+Executing: ./run_cmd.sh fp8 combination.csv > test_fp8.log
+fp8
+combination.csv
+True
+report.xlsx
+Executing: ./run_cmd.sh fp8 combination_flip.csv > test_fp8_flip.log
+fp16
+combination.csv
+False
+report.xlsx
+Executing: ./run_cmd.sh fp16 combination.csv > test_fp16.log
+fp16
+combination.csv
+True
+report.xlsx
+Executing: ./run_cmd.sh fp16 combination_flip.csv > test_fp16_flip.log
+bf16
+combination.csv
+False
+report.xlsx
+Executing: ./run_cmd.sh bf16 combination.csv > test_bf16.log
+bf16
+combination.csv
+True
+report.xlsx
+Executing: ./run_cmd.sh bf16 combination_flip.csv > test_bf16_flip.log

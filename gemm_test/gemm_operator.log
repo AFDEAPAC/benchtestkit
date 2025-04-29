@@ -1,0 +1,356 @@
+transAB, M, N, K, lda, ldb, ldc, stride_a, stride_b, stride_c, batch_count, alpha, beta, bias, scaleD, activationType, ms, tflops
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,16,16,1024,1,16,16384,0,1024,16384,16,256,16,256,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,78.9471,6.641
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,16,16,8192,1,16,131072,0,8192,131072,16,256,16,256,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,370.587,11.318
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,16,16,65536,1,16,1048576,0,65536,1048576,16,256,16,256,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,2114.46,15.869
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,16,2048,1024,1,16,16384,0,1024,2097152,16,32768,16,32768,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,7846.24,8.553
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,2048,16,1024,1,2048,2097152,0,1024,16384,2048,32768,2048,32768,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,5904.35,11.366
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,8192,12288,4096,1,8192,33554432,0,4096,50331648,8192,100663296,8192,100663296,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,183867,4484.95
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,8192,4096,4096,1,8192,33554432,0,4096,16777216,8192,33554432,8192,33554432,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,177164,1551.55
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,8192,22016,4096,1,8192,33554432,0,4096,90177536,8192,180355072,8192,180355072,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,185349,7971.27
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,8192,4096,11008,1,8192,90177536,0,11008,45088768,8192,33554432,8192,33554432,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,186493,3961.19
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,8192,151936,4096,1,8192,33554432,0,4096,622329856,8192,1244659712,8192,1244659712,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,191510,53241.4
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,8192,12288,8192,1,8192,67108864,0,8192,100663296,8192,100663296,8192,100663296,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,190996,8635.09
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,8192,8192,4096,1,8192,33554432,0,4096,33554432,8192,67108864,8192,67108864,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,190199,2890.42
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,8192,24576,8192,1,8192,67108864,0,8192,201326592,8192,201326592,8192,201326592,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,193759,17023.9
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,8192,8192,2288,1,8192,18743296,0,2288,18743296,8192,67108864,8192,67108864,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,161431,1902.3
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,8192,76032,8192,1,8192,67108864,0,8192,622854144,8192,622854144,8192,622854144,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,199617,51122.1
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,8192,6144,8192,1,8192,67108864,0,8192,50331648,8192,50331648,8192,50331648,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,188238,4380.81
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,8192,8192,2048,1,8192,16777216,0,2048,16777216,8192,67108864,8192,67108864,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,195861,1403.44
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,8192,8192,6144,1,8192,50331648,0,6144,50331648,8192,67108864,8192,67108864,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,199983,4123.53
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,8192,38016,8192,1,8192,67108864,0,8192,311427072,8192,311427072,8192,311427072,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,202912,25145.9
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,8192,3072,8192,1,8192,67108864,0,8192,25165824,8192,25165824,8192,25165824,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,199876,2062.87
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,8192,8192,1024,1,8192,8388608,0,1024,8388608,8192,67108864,8192,67108864,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,189147,726.625
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,8192,8192,3072,1,8192,25165824,0,3072,25165824,8192,67108864,8192,67108864,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,198681,2075.28
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,8192,19008,8192,1,8192,67108864,0,8192,155713536,8192,155713536,8192,155713536,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,203414,12542
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,8192,19968,13312,1,8192,109051904,0,13312,265814016,8192,163577856,8192,163577856,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,201405,21623.6
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,8192,13312,6656,1,8192,54525952,0,6656,88604672,8192,109051904,8192,109051904,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,201730,7196.24
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,8192,35584,13312,1,8192,109051904,0,13312,473694208,8192,291504128,8192,291504128,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,204615,37929.9
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,8192,13312,17792,1,8192,145752064,0,17792,236847104,8192,109051904,8192,109051904,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,202256,19186.1
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,8192,76032,13312,1,8192,109051904,0,13312,1012137984,8192,622854144,8192,622854144,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,202553,81869.4
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,8192,9984,13312,1,8192,109051904,0,13312,132907008,8192,81788928,8192,81788928,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,204003,10674.1
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,8192,13312,3328,1,8192,27262976,0,3328,44302336,8192,109051904,8192,109051904,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,193934,3742.78
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,8192,17792,13312,1,8192,109051904,0,13312,236847104,8192,145752064,8192,145752064,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,204529,18972.9
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,8192,13312,8896,1,8192,72876032,0,8896,118423552,8192,109051904,8192,109051904,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,203596,9529.93
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,8192,38016,13312,1,8192,109051904,0,13312,506068992,8192,311427072,8192,311427072,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,204316,40581.4
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,8192,4992,13312,1,8192,109051904,0,13312,66453504,8192,40894464,8192,40894464,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,191138,5696.27
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,8192,13312,1664,1,8192,13631488,0,1664,22151168,8192,109051904,8192,109051904,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,195924,1852.38
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,8192,8896,13312,1,8192,109051904,0,13312,118423552,8192,72876032,8192,72876032,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,197493,9824.41
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,8192,13312,4448,1,8192,36438016,0,4448,59211776,8192,109051904,8192,109051904,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,200457,4839.57
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,8192,19008,13312,1,8192,109051904,0,13312,253034496,8192,155713536,8192,155713536,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,205172,20206.1
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,1,12288,4096,1,1,4096,0,4096,50331648,1,12288,1,12288,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,2617.55,38.457
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,1,4096,4096,1,1,4096,0,4096,16777216,1,4096,1,4096,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,1485.24,22.592
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,1,22016,4096,1,1,4096,0,4096,90177536,1,22016,1,22016,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,2035.52,88.604
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,1,4096,11008,1,1,11008,0,11008,45088768,1,4096,1,4096,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,2336.57,38.594
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,1,151936,4096,1,1,4096,0,4096,622329856,1,151936,1,151936,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,2353.81,528.785
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,1,12288,8192,1,1,8192,0,8192,100663296,1,12288,1,12288,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,2090.31,96.314
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,1,8192,4096,1,1,4096,0,4096,33554432,1,8192,1,8192,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,2049.5,32.744
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,1,24576,8192,1,1,8192,0,8192,201326592,1,24576,1,24576,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,2153.29,186.994
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,1,8192,12288,1,1,12288,0,12288,100663296,1,8192,1,8192,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,2054.52,97.992
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,1,76032,8192,1,1,8192,0,8192,622854144,1,76032,1,76032,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,2435.95,511.384
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,1,6144,8192,1,1,8192,0,8192,50331648,1,6144,1,6144,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,2240.6,44.927
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,1,8192,2048,1,1,2048,0,2048,16777216,1,8192,1,8192,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,1768.26,18.976
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,1,8192,6144,1,1,6144,0,6144,50331648,1,8192,1,8192,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,2159.28,46.619
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,1,38016,8192,1,1,8192,0,8192,311427072,1,38016,1,38016,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,2327.02,267.662
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,1,3072,8192,1,1,8192,0,8192,25165824,1,3072,1,3072,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,2059.99,24.433
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,1,8192,1024,1,1,1024,0,1024,8388608,1,8192,1,8192,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,1339.18,12.528
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,1,8192,3072,1,1,3072,0,3072,25165824,1,8192,1,8192,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,1949.71,25.815
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,1,19008,8192,1,1,8192,0,8192,155713536,1,19008,1,19008,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,2307.65,134.954
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,1,19968,13312,1,1,13312,0,13312,265814016,1,19968,1,19968,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,2263.38,234.882
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,1,13312,6656,1,1,6656,0,6656,88604672,1,13312,1,13312,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,2150.7,82.396
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,1,35584,13312,1,1,13312,0,13312,473694208,1,35584,1,35584,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,2404.79,393.959
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,1,13312,17792,1,1,17792,0,17792,236847104,1,13312,1,13312,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,2733.39,173.299
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,1,76032,13312,1,1,13312,0,13312,1012137984,1,76032,1,76032,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,2421.91,835.818
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,1,9984,13312,1,1,13312,0,13312,132907008,1,9984,1,9984,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,2196.94,120.993
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,1,13312,3328,1,1,3328,0,3328,44302336,1,13312,1,13312,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,2369.62,37.392
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,1,17792,13312,1,1,13312,0,13312,236847104,1,17792,1,17792,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,2293.29,206.557
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,1,13312,8896,1,1,8896,0,8896,118423552,1,13312,1,13312,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,2623.71,90.272
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,1,38016,13312,1,1,13312,0,13312,506068992,1,38016,1,38016,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,2541.22,398.288
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,1,4992,13312,1,1,13312,0,13312,66453504,1,4992,1,4992,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,2189.79,60.694
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,1,13312,1664,1,1,1664,0,1664,22151168,1,13312,1,13312,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,2145.6,20.648
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,1,8896,13312,1,1,13312,0,13312,118423552,1,8896,1,8896,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,2264.81,104.577
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,1,13312,4448,1,1,4448,0,4448,59211776,1,13312,1,13312,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,2235.59,52.972
+
+=========================
+[0]:transA,transB,grouped_gemm,batch_count,m,n,k,alpha,lda,stride_a,beta,ldb,stride_b,ldc,stride_c,ldd,stride_d,a_type,b_type,c_type,d_type,compute_type,scaleA,scaleB,scaleC,scaleD,amaxD,activation_type,bias_vector,bias_type,hipblaslt-Gflops,us
+    N,N,0,1,1,19008,13312,1,1,13312,0,13312,253034496,1,19008,1,19008,f16_r,f16_r,f16_r,f16_r,f32_r,0,0,0,0,0,none,0,non-supported type,2463.93,205.391
+
+=========================
+6.641
+11.318
+15.869
+8.553
+11.366
+4484.95
+1551.55
+7971.27
+3961.19
+53241.4
+8635.09
+2890.42
+17023.9
+1902.3
+51122.1
+4380.81
+1403.44
+4123.53
+25145.9
+2062.87
+726.625
+2075.28
+12542
+21623.6
+7196.24
+37929.9
+19186.1
+81869.4
+10674.1
+3742.78
+18972.9
+9529.93
+40581.4
+5696.27
+1852.38
+9824.41
+4839.57
+20206.1
+38.457
+22.592
+88.604
+38.594
+528.785
+96.314
+32.744
+186.994
+97.992
+511.384
+44.927
+18.976
+46.619
+267.662
+24.433
+12.528
+25.815
+134.954
+234.882
+82.396
+393.959
+173.299
+835.818
+120.993
+37.392
+206.557
+90.272
+398.288
+60.694
+20.648
+104.577
+52.972
+205.391

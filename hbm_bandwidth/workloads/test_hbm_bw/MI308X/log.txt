@@ -1,0 +1,408 @@
+Rocprofiler-Compute version: 3.1.0
+Profiler choice: rocprofv3
+Path: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X
+Target: MI308X
+Command: ./hip-stream -n 2000 -s 671088640 --float
+Kernel Selection: None
+Dispatch Selection: None
+Hardware Blocks: []
+Report Sections: []
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Collecting Performance Counters
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[profiling] Current input file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/perfmon/SQ_IFETCH_LEVEL.txt
+   |-> [/opt/rocm/bin/rocprofv3] BabelStream
+   |-> [/opt/rocm/bin/rocprofv3] Version: 3.4
+   |-> [/opt/rocm/bin/rocprofv3] Implementation: HIP
+   |-> [/opt/rocm/bin/rocprofv3] Running kernels 2000 times
+   |-> [/opt/rocm/bin/rocprofv3] Precision: float
+   |-> [/opt/rocm/bin/rocprofv3] Array size: 2684.4 MB (=2.7 GB)
+   |-> [/opt/rocm/bin/rocprofv3] Total size: 8053.1 MB (=8.1 GB)
+   |-> [/opt/rocm/bin/rocprofv3] elements per lane 4
+   |-> [/opt/rocm/bin/rocprofv3] chunks per block 4
+   |-> [/opt/rocm/bin/rocprofv3] block count 81920
+   |-> [/opt/rocm/bin/rocprofv3] Using HIP device AMD Instinct MI308X
+   |-> [/opt/rocm/bin/rocprofv3] Driver: 60543482
+   |-> [/opt/rocm/bin/rocprofv3] pciBusID: 6
+   |-> [/opt/rocm/bin/rocprofv3] Validation failed on sum. Error 0.000710522
+   |-> [/opt/rocm/bin/rocprofv3] Sum was 2578811.25 but should be 2576980.25
+   |-> [/opt/rocm/bin/rocprofv3] Function    MB/s        Min (MB/s)  Max         Average
+   |-> [/opt/rocm/bin/rocprofv3] Read        4252352.736 623771.166  4252352.736 3301333.151
+   |-> [/opt/rocm/bin/rocprofv3] Write       2543786.489 565388.294  2543786.489 2114421.086
+   |-> [/opt/rocm/bin/rocprofv3] Copy        3355629.180 959263.469  3355629.180 2973855.844
+   |-> [/opt/rocm/bin/rocprofv3] Mul         3313068.971 813307.332  3313068.971 2944024.213
+   |-> [/opt/rocm/bin/rocprofv3] Add         3609511.217 1570759.262 3609511.217 3261898.814
+   |-> [/opt/rocm/bin/rocprofv3] Triad       3593020.091 1288236.781 3593020.091 3266843.259
+   |-> [/opt/rocm/bin/rocprofv3] Dot         3291797.488 2415395.899 3291797.488 3050048.159
+   |-> [/opt/rocm/bin/rocprofv3] [0;31mE20250320 12:47:46.645814 133172390676544 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4529_kernel_trace.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m[0;31mE20250320 12:47:46.695145 133172390676544 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4529_counter_collection.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m[0;31mE20250320 12:47:47.135081 133172390676544 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4529_agent_info.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m
+[profiling] Current input file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/perfmon/SQ_INST_LEVEL_LDS.txt
+   |-> [/opt/rocm/bin/rocprofv3] BabelStream
+   |-> [/opt/rocm/bin/rocprofv3] Version: 3.4
+   |-> [/opt/rocm/bin/rocprofv3] Implementation: HIP
+   |-> [/opt/rocm/bin/rocprofv3] Running kernels 2000 times
+   |-> [/opt/rocm/bin/rocprofv3] Precision: float
+   |-> [/opt/rocm/bin/rocprofv3] Array size: 2684.4 MB (=2.7 GB)
+   |-> [/opt/rocm/bin/rocprofv3] Total size: 8053.1 MB (=8.1 GB)
+   |-> [/opt/rocm/bin/rocprofv3] elements per lane 4
+   |-> [/opt/rocm/bin/rocprofv3] chunks per block 4
+   |-> [/opt/rocm/bin/rocprofv3] block count 81920
+   |-> [/opt/rocm/bin/rocprofv3] Using HIP device AMD Instinct MI308X
+   |-> [/opt/rocm/bin/rocprofv3] Driver: 60543482
+   |-> [/opt/rocm/bin/rocprofv3] pciBusID: 6
+   |-> [/opt/rocm/bin/rocprofv3] Validation failed on sum. Error 0.000710522
+   |-> [/opt/rocm/bin/rocprofv3] Sum was 2578811.25 but should be 2576980.25
+   |-> [/opt/rocm/bin/rocprofv3] Function    MB/s        Min (MB/s)  Max         Average
+   |-> [/opt/rocm/bin/rocprofv3] Read        4238586.296 581022.808  4238586.296 3199534.972
+   |-> [/opt/rocm/bin/rocprofv3] Write       2465031.272 527330.101  2465031.272 2060859.710
+   |-> [/opt/rocm/bin/rocprofv3] Copy        3336627.694 956143.337  3336627.694 2925142.240
+   |-> [/opt/rocm/bin/rocprofv3] Mul         3296912.522 530078.603  3296912.522 2865408.796
+   |-> [/opt/rocm/bin/rocprofv3] Add         3587034.472 1388400.400 3587034.472 3231618.507
+   |-> [/opt/rocm/bin/rocprofv3] Triad       3383627.662 2913288.692 3383627.662 3234711.653
+   |-> [/opt/rocm/bin/rocprofv3] Dot         3224101.480 2712248.064 3224101.480 3030740.571
+   |-> [/opt/rocm/bin/rocprofv3] [0;31mE20250320 12:48:22.274185 127581085005888 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4536_kernel_trace.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m[0;31mE20250320 12:48:22.320642 127581085005888 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4536_counter_collection.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m[0;31mE20250320 12:48:22.766678 127581085005888 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4536_agent_info.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m
+[profiling] Current input file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/perfmon/SQ_INST_LEVEL_SMEM.txt
+   |-> [/opt/rocm/bin/rocprofv3] BabelStream
+   |-> [/opt/rocm/bin/rocprofv3] Version: 3.4
+   |-> [/opt/rocm/bin/rocprofv3] Implementation: HIP
+   |-> [/opt/rocm/bin/rocprofv3] Running kernels 2000 times
+   |-> [/opt/rocm/bin/rocprofv3] Precision: float
+   |-> [/opt/rocm/bin/rocprofv3] Array size: 2684.4 MB (=2.7 GB)
+   |-> [/opt/rocm/bin/rocprofv3] Total size: 8053.1 MB (=8.1 GB)
+   |-> [/opt/rocm/bin/rocprofv3] elements per lane 4
+   |-> [/opt/rocm/bin/rocprofv3] chunks per block 4
+   |-> [/opt/rocm/bin/rocprofv3] block count 81920
+   |-> [/opt/rocm/bin/rocprofv3] Using HIP device AMD Instinct MI308X
+   |-> [/opt/rocm/bin/rocprofv3] Driver: 60543482
+   |-> [/opt/rocm/bin/rocprofv3] pciBusID: 6
+   |-> [/opt/rocm/bin/rocprofv3] Validation failed on sum. Error 0.000710522
+   |-> [/opt/rocm/bin/rocprofv3] Sum was 2578811.25 but should be 2576980.25
+   |-> [/opt/rocm/bin/rocprofv3] Function    MB/s        Min (MB/s)  Max         Average
+   |-> [/opt/rocm/bin/rocprofv3] Read        3419456.760 3046538.025 3419456.760 3292661.008
+   |-> [/opt/rocm/bin/rocprofv3] Write       2545451.097 647958.592  2545451.097 2117541.854
+   |-> [/opt/rocm/bin/rocprofv3] Copy        3220175.286 982083.561  3220175.286 2992797.980
+   |-> [/opt/rocm/bin/rocprofv3] Mul         3296365.892 984616.288  3296365.892 2945968.225
+   |-> [/opt/rocm/bin/rocprofv3] Add         3589976.774 1311162.055 3589976.774 3206874.125
+   |-> [/opt/rocm/bin/rocprofv3] Triad       3598139.673 1141739.769 3598139.673 3217292.485
+   |-> [/opt/rocm/bin/rocprofv3] Dot         3383548.692 884630.387  3383548.692 3096276.187
+   |-> [/opt/rocm/bin/rocprofv3] [0;31mE20250320 12:48:57.136773 123332875589696 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4543_kernel_trace.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m[0;31mE20250320 12:48:57.181631 123332875589696 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4543_counter_collection.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m[0;31mE20250320 12:48:57.567148 123332875589696 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4543_agent_info.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m
+[profiling] Current input file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/perfmon/SQ_INST_LEVEL_VMEM.txt
+   |-> [/opt/rocm/bin/rocprofv3] BabelStream
+   |-> [/opt/rocm/bin/rocprofv3] Version: 3.4
+   |-> [/opt/rocm/bin/rocprofv3] Implementation: HIP
+   |-> [/opt/rocm/bin/rocprofv3] Running kernels 2000 times
+   |-> [/opt/rocm/bin/rocprofv3] Precision: float
+   |-> [/opt/rocm/bin/rocprofv3] Array size: 2684.4 MB (=2.7 GB)
+   |-> [/opt/rocm/bin/rocprofv3] Total size: 8053.1 MB (=8.1 GB)
+   |-> [/opt/rocm/bin/rocprofv3] elements per lane 4
+   |-> [/opt/rocm/bin/rocprofv3] chunks per block 4
+   |-> [/opt/rocm/bin/rocprofv3] block count 81920
+   |-> [/opt/rocm/bin/rocprofv3] Using HIP device AMD Instinct MI308X
+   |-> [/opt/rocm/bin/rocprofv3] Driver: 60543482
+   |-> [/opt/rocm/bin/rocprofv3] pciBusID: 6
+   |-> [/opt/rocm/bin/rocprofv3] Validation failed on sum. Error 0.000710522
+   |-> [/opt/rocm/bin/rocprofv3] Sum was 2578811.25 but should be 2576980.25
+   |-> [/opt/rocm/bin/rocprofv3] Function    MB/s        Min (MB/s)  Max         Average
+   |-> [/opt/rocm/bin/rocprofv3] Read        3275287.686 2863116.573 3275287.686 3119009.863
+   |-> [/opt/rocm/bin/rocprofv3] Write       2539358.159 538074.160  2539358.159 2044981.910
+   |-> [/opt/rocm/bin/rocprofv3] Copy        3356445.369 1181824.386 3356445.369 2921103.060
+   |-> [/opt/rocm/bin/rocprofv3] Mul         3310351.632 974267.575  3310351.632 2888840.577
+   |-> [/opt/rocm/bin/rocprofv3] Add         3607958.746 1308171.646 3607958.746 3213776.303
+   |-> [/opt/rocm/bin/rocprofv3] Triad       3588568.984 1364076.001 3588568.984 3217676.171
+   |-> [/opt/rocm/bin/rocprofv3] Dot         3373066.990 719298.175  3373066.990 3027345.591
+   |-> [/opt/rocm/bin/rocprofv3] [0;31mE20250320 12:49:32.197332 132616026064960 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4550_kernel_trace.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m[0;31mE20250320 12:49:32.242049 132616026064960 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4550_counter_collection.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m[0;31mE20250320 12:49:32.715083 132616026064960 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4550_agent_info.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m
+[profiling] Current input file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/perfmon/SQ_LEVEL_WAVES.txt
+   |-> [/opt/rocm/bin/rocprofv3] BabelStream
+   |-> [/opt/rocm/bin/rocprofv3] Version: 3.4
+   |-> [/opt/rocm/bin/rocprofv3] Implementation: HIP
+   |-> [/opt/rocm/bin/rocprofv3] Running kernels 2000 times
+   |-> [/opt/rocm/bin/rocprofv3] Precision: float
+   |-> [/opt/rocm/bin/rocprofv3] Array size: 2684.4 MB (=2.7 GB)
+   |-> [/opt/rocm/bin/rocprofv3] Total size: 8053.1 MB (=8.1 GB)
+   |-> [/opt/rocm/bin/rocprofv3] elements per lane 4
+   |-> [/opt/rocm/bin/rocprofv3] chunks per block 4
+   |-> [/opt/rocm/bin/rocprofv3] block count 81920
+   |-> [/opt/rocm/bin/rocprofv3] Using HIP device AMD Instinct MI308X
+   |-> [/opt/rocm/bin/rocprofv3] Driver: 60543482
+   |-> [/opt/rocm/bin/rocprofv3] pciBusID: 6
+   |-> [/opt/rocm/bin/rocprofv3] Validation failed on sum. Error 0.000710522
+   |-> [/opt/rocm/bin/rocprofv3] Sum was 2578811.25 but should be 2576980.25
+   |-> [/opt/rocm/bin/rocprofv3] Function    MB/s        Min (MB/s)  Max         Average
+   |-> [/opt/rocm/bin/rocprofv3] Read        3270219.558 3009609.670 3270219.558 3146713.148
+   |-> [/opt/rocm/bin/rocprofv3] Write       2533389.966 310845.989  2533389.966 2044506.638
+   |-> [/opt/rocm/bin/rocprofv3] Copy        3302246.610 1141821.554 3302246.610 2919253.382
+   |-> [/opt/rocm/bin/rocprofv3] Mul         3308902.847 998591.777  3308902.847 2913701.817
+   |-> [/opt/rocm/bin/rocprofv3] Add         3602406.674 1328051.472 3602406.674 3205234.559
+   |-> [/opt/rocm/bin/rocprofv3] Triad       3601262.879 1253182.364 3601262.879 3213625.965
+   |-> [/opt/rocm/bin/rocprofv3] Dot         3535952.362 771313.129  3535952.362 3036678.308
+   |-> [/opt/rocm/bin/rocprofv3] [0;31mE20250320 12:50:07.540413 125495509874752 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4557_kernel_trace.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m[0;31mE20250320 12:50:07.585355 125495509874752 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4557_counter_collection.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m[0;31mE20250320 12:50:08.062415 125495509874752 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4557_agent_info.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m
+[profiling] Current input file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/perfmon/pmc_perf_0.txt
+   |-> [/opt/rocm/bin/rocprofv3] BabelStream
+   |-> [/opt/rocm/bin/rocprofv3] Version: 3.4
+   |-> [/opt/rocm/bin/rocprofv3] Implementation: HIP
+   |-> [/opt/rocm/bin/rocprofv3] Running kernels 2000 times
+   |-> [/opt/rocm/bin/rocprofv3] Precision: float
+   |-> [/opt/rocm/bin/rocprofv3] Array size: 2684.4 MB (=2.7 GB)
+   |-> [/opt/rocm/bin/rocprofv3] Total size: 8053.1 MB (=8.1 GB)
+   |-> [/opt/rocm/bin/rocprofv3] elements per lane 4
+   |-> [/opt/rocm/bin/rocprofv3] chunks per block 4
+   |-> [/opt/rocm/bin/rocprofv3] block count 81920
+   |-> [/opt/rocm/bin/rocprofv3] Using HIP device AMD Instinct MI308X
+   |-> [/opt/rocm/bin/rocprofv3] Driver: 60543482
+   |-> [/opt/rocm/bin/rocprofv3] pciBusID: 6
+   |-> [/opt/rocm/bin/rocprofv3] Validation failed on sum. Error 0.000710522
+   |-> [/opt/rocm/bin/rocprofv3] Sum was 2578811.25 but should be 2576980.25
+   |-> [/opt/rocm/bin/rocprofv3] Function    MB/s        Min (MB/s)  Max         Average
+   |-> [/opt/rocm/bin/rocprofv3] Read        3402464.378 2823420.505 3402464.378 3315084.334
+   |-> [/opt/rocm/bin/rocprofv3] Write       2459339.350 579337.134  2459339.350 2126158.590
+   |-> [/opt/rocm/bin/rocprofv3] Copy        3309861.760 1017653.289 3309861.760 2991757.415
+   |-> [/opt/rocm/bin/rocprofv3] Mul         3311433.947 1100574.870 3311433.947 2967529.716
+   |-> [/opt/rocm/bin/rocprofv3] Add         3600473.923 1345647.183 3600473.923 3199326.657
+   |-> [/opt/rocm/bin/rocprofv3] Triad       3600007.153 1057818.107 3600007.153 3211234.270
+   |-> [/opt/rocm/bin/rocprofv3] Dot         3377927.684 725375.018  3377927.684 3091915.547
+   |-> [/opt/rocm/bin/rocprofv3] [0;31mE20250320 12:50:42.495051 127378904299584 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4564_kernel_trace.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m[0;31mE20250320 12:50:42.539774 127378904299584 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4564_counter_collection.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m[0;31mE20250320 12:50:42.899469 127378904299584 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4564_agent_info.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m
+[profiling] Current input file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/perfmon/pmc_perf_1.txt
+   |-> [/opt/rocm/bin/rocprofv3] BabelStream
+   |-> [/opt/rocm/bin/rocprofv3] Version: 3.4
+   |-> [/opt/rocm/bin/rocprofv3] Implementation: HIP
+   |-> [/opt/rocm/bin/rocprofv3] Running kernels 2000 times
+   |-> [/opt/rocm/bin/rocprofv3] Precision: float
+   |-> [/opt/rocm/bin/rocprofv3] Array size: 2684.4 MB (=2.7 GB)
+   |-> [/opt/rocm/bin/rocprofv3] Total size: 8053.1 MB (=8.1 GB)
+   |-> [/opt/rocm/bin/rocprofv3] elements per lane 4
+   |-> [/opt/rocm/bin/rocprofv3] chunks per block 4
+   |-> [/opt/rocm/bin/rocprofv3] block count 81920
+   |-> [/opt/rocm/bin/rocprofv3] Using HIP device AMD Instinct MI308X
+   |-> [/opt/rocm/bin/rocprofv3] Driver: 60543482
+   |-> [/opt/rocm/bin/rocprofv3] pciBusID: 6
+   |-> [/opt/rocm/bin/rocprofv3] Validation failed on sum. Error 0.000710522
+   |-> [/opt/rocm/bin/rocprofv3] Sum was 2578811.25 but should be 2576980.25
+   |-> [/opt/rocm/bin/rocprofv3] Function    MB/s        Min (MB/s)  Max         Average
+   |-> [/opt/rocm/bin/rocprofv3] Read        3434420.985 3035100.416 3434420.985 3350478.894
+   |-> [/opt/rocm/bin/rocprofv3] Write       2524217.060 615930.996  2524217.060 2144521.843
+   |-> [/opt/rocm/bin/rocprofv3] Copy        3318742.736 1045022.806 3318742.736 3016878.300
+   |-> [/opt/rocm/bin/rocprofv3] Mul         3303140.691 1095150.369 3303140.691 2969556.922
+   |-> [/opt/rocm/bin/rocprofv3] Add         3547030.194 1314363.497 3547030.194 3198454.226
+   |-> [/opt/rocm/bin/rocprofv3] Triad       3592731.556 1368661.676 3592731.556 3205828.267
+   |-> [/opt/rocm/bin/rocprofv3] Dot         3291835.842 466765.927  3291835.842 3070139.573
+   |-> [/opt/rocm/bin/rocprofv3] [0;31mE20250320 12:51:16.910264 125636918048832 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4571_kernel_trace.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m[0;31mE20250320 12:51:16.954948 125636918048832 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4571_counter_collection.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m[0;31mE20250320 12:51:17.295155 125636918048832 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4571_agent_info.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m
+[profiling] Current input file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/perfmon/pmc_perf_2.txt
+   |-> [/opt/rocm/bin/rocprofv3] BabelStream
+   |-> [/opt/rocm/bin/rocprofv3] Version: 3.4
+   |-> [/opt/rocm/bin/rocprofv3] Implementation: HIP
+   |-> [/opt/rocm/bin/rocprofv3] Running kernels 2000 times
+   |-> [/opt/rocm/bin/rocprofv3] Precision: float
+   |-> [/opt/rocm/bin/rocprofv3] Array size: 2684.4 MB (=2.7 GB)
+   |-> [/opt/rocm/bin/rocprofv3] Total size: 8053.1 MB (=8.1 GB)
+   |-> [/opt/rocm/bin/rocprofv3] elements per lane 4
+   |-> [/opt/rocm/bin/rocprofv3] chunks per block 4
+   |-> [/opt/rocm/bin/rocprofv3] block count 81920
+   |-> [/opt/rocm/bin/rocprofv3] Using HIP device AMD Instinct MI308X
+   |-> [/opt/rocm/bin/rocprofv3] Driver: 60543482
+   |-> [/opt/rocm/bin/rocprofv3] pciBusID: 6
+   |-> [/opt/rocm/bin/rocprofv3] Validation failed on sum. Error 0.000710522
+   |-> [/opt/rocm/bin/rocprofv3] Sum was 2578811.25 but should be 2576980.25
+   |-> [/opt/rocm/bin/rocprofv3] Function    MB/s        Min (MB/s)  Max         Average
+   |-> [/opt/rocm/bin/rocprofv3] Read        3458361.788 3100094.712 3458361.788 3342418.536
+   |-> [/opt/rocm/bin/rocprofv3] Write       2529164.546 592371.430  2529164.546 2120415.178
+   |-> [/opt/rocm/bin/rocprofv3] Copy        3300622.248 1087647.842 3300622.248 2992352.143
+   |-> [/opt/rocm/bin/rocprofv3] Mul         3303791.236 1006149.546 3303791.236 2974275.148
+   |-> [/opt/rocm/bin/rocprofv3] Add         3603615.698 1938100.166 3603615.698 3197789.169
+   |-> [/opt/rocm/bin/rocprofv3] Triad       3598511.084 1111991.781 3598511.084 3195217.749
+   |-> [/opt/rocm/bin/rocprofv3] Dot         3354308.174 757476.339  3354308.174 3100666.802
+   |-> [/opt/rocm/bin/rocprofv3] [0;31mE20250320 12:51:51.293702 130559294806080 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4578_kernel_trace.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m[0;31mE20250320 12:51:51.338558 130559294806080 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4578_counter_collection.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m[0;31mE20250320 12:51:51.677765 130559294806080 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4578_agent_info.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m
+[profiling] Current input file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/perfmon/pmc_perf_3.txt
+   |-> [/opt/rocm/bin/rocprofv3] BabelStream
+   |-> [/opt/rocm/bin/rocprofv3] Version: 3.4
+   |-> [/opt/rocm/bin/rocprofv3] Implementation: HIP
+   |-> [/opt/rocm/bin/rocprofv3] Running kernels 2000 times
+   |-> [/opt/rocm/bin/rocprofv3] Precision: float
+   |-> [/opt/rocm/bin/rocprofv3] Array size: 2684.4 MB (=2.7 GB)
+   |-> [/opt/rocm/bin/rocprofv3] Total size: 8053.1 MB (=8.1 GB)
+   |-> [/opt/rocm/bin/rocprofv3] elements per lane 4
+   |-> [/opt/rocm/bin/rocprofv3] chunks per block 4
+   |-> [/opt/rocm/bin/rocprofv3] block count 81920
+   |-> [/opt/rocm/bin/rocprofv3] Using HIP device AMD Instinct MI308X
+   |-> [/opt/rocm/bin/rocprofv3] Driver: 60543482
+   |-> [/opt/rocm/bin/rocprofv3] pciBusID: 6
+   |-> [/opt/rocm/bin/rocprofv3] Validation failed on sum. Error 0.000710522
+   |-> [/opt/rocm/bin/rocprofv3] Sum was 2578811.25 but should be 2576980.25
+   |-> [/opt/rocm/bin/rocprofv3] Function    MB/s        Min (MB/s)  Max         Average
+   |-> [/opt/rocm/bin/rocprofv3] Read        3626683.962 2980996.701 3626683.962 3484464.111
+   |-> [/opt/rocm/bin/rocprofv3] Write       2511838.583 524218.750  2511838.583 2227113.184
+   |-> [/opt/rocm/bin/rocprofv3] Copy        3267770.939 994997.210  3267770.939 3042372.590
+   |-> [/opt/rocm/bin/rocprofv3] Mul         3251697.631 1003829.813 3251697.631 3023837.997
+   |-> [/opt/rocm/bin/rocprofv3] Add         3534234.191 1304099.988 3534234.191 3199932.045
+   |-> [/opt/rocm/bin/rocprofv3] Triad       3537758.643 1333479.051 3537758.643 3205607.445
+   |-> [/opt/rocm/bin/rocprofv3] Dot         3480561.247 792917.978  3480561.247 3168875.121
+   |-> [/opt/rocm/bin/rocprofv3] [0;31mE20250320 12:52:25.277801 135810769737792 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4585_kernel_trace.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m[0;31mE20250320 12:52:25.322934 135810769737792 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4585_counter_collection.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m[0;31mE20250320 12:52:25.627841 135810769737792 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4585_agent_info.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m
+[profiling] Current input file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/perfmon/pmc_perf_4.txt
+   |-> [/opt/rocm/bin/rocprofv3] BabelStream
+   |-> [/opt/rocm/bin/rocprofv3] Version: 3.4
+   |-> [/opt/rocm/bin/rocprofv3] Implementation: HIP
+   |-> [/opt/rocm/bin/rocprofv3] Running kernels 2000 times
+   |-> [/opt/rocm/bin/rocprofv3] Precision: float
+   |-> [/opt/rocm/bin/rocprofv3] Array size: 2684.4 MB (=2.7 GB)
+   |-> [/opt/rocm/bin/rocprofv3] Total size: 8053.1 MB (=8.1 GB)
+   |-> [/opt/rocm/bin/rocprofv3] elements per lane 4
+   |-> [/opt/rocm/bin/rocprofv3] chunks per block 4
+   |-> [/opt/rocm/bin/rocprofv3] block count 81920
+   |-> [/opt/rocm/bin/rocprofv3] Using HIP device AMD Instinct MI308X
+   |-> [/opt/rocm/bin/rocprofv3] Driver: 60543482
+   |-> [/opt/rocm/bin/rocprofv3] pciBusID: 6
+   |-> [/opt/rocm/bin/rocprofv3] Validation failed on sum. Error 0.000710522
+   |-> [/opt/rocm/bin/rocprofv3] Sum was 2578811.25 but should be 2576980.25
+   |-> [/opt/rocm/bin/rocprofv3] Function    MB/s        Min (MB/s)  Max         Average
+   |-> [/opt/rocm/bin/rocprofv3] Read        4150943.396 3336233.686 4150943.396 3619064.720
+   |-> [/opt/rocm/bin/rocprofv3] Write       2488872.404 657174.688  2488872.404 2384258.831
+   |-> [/opt/rocm/bin/rocprofv3] Copy        3359619.477 1162445.727 3359619.477 3245296.922
+   |-> [/opt/rocm/bin/rocprofv3] Mul         3298918.387 1002320.948 3298918.387 3208980.598
+   |-> [/opt/rocm/bin/rocprofv3] Add         3579381.553 1403817.659 3579381.553 3268547.804
+   |-> [/opt/rocm/bin/rocprofv3] Triad       3547577.093 1294967.268 3547577.093 3270456.461
+   |-> [/opt/rocm/bin/rocprofv3] Dot         3582079.194 724761.836  3582079.194 3259358.854
+   |-> [/opt/rocm/bin/rocprofv3] [0;31mE20250320 12:52:58.225722 135560271788096 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4592_kernel_trace.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m[0;31mE20250320 12:52:58.270407 135560271788096 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4592_counter_collection.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m[0;31mE20250320 12:52:58.462699 135560271788096 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4592_agent_info.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m
+[profiling] Current input file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/perfmon/pmc_perf_5.txt
+   |-> [/opt/rocm/bin/rocprofv3] BabelStream
+   |-> [/opt/rocm/bin/rocprofv3] Version: 3.4
+   |-> [/opt/rocm/bin/rocprofv3] Implementation: HIP
+   |-> [/opt/rocm/bin/rocprofv3] Running kernels 2000 times
+   |-> [/opt/rocm/bin/rocprofv3] Precision: float
+   |-> [/opt/rocm/bin/rocprofv3] Array size: 2684.4 MB (=2.7 GB)
+   |-> [/opt/rocm/bin/rocprofv3] Total size: 8053.1 MB (=8.1 GB)
+   |-> [/opt/rocm/bin/rocprofv3] elements per lane 4
+   |-> [/opt/rocm/bin/rocprofv3] chunks per block 4
+   |-> [/opt/rocm/bin/rocprofv3] block count 81920
+   |-> [/opt/rocm/bin/rocprofv3] Using HIP device AMD Instinct MI308X
+   |-> [/opt/rocm/bin/rocprofv3] Driver: 60543482
+   |-> [/opt/rocm/bin/rocprofv3] pciBusID: 6
+   |-> [/opt/rocm/bin/rocprofv3] Validation failed on sum. Error 0.000710522
+   |-> [/opt/rocm/bin/rocprofv3] Sum was 2578811.25 but should be 2576980.25
+   |-> [/opt/rocm/bin/rocprofv3] Function    MB/s        Min (MB/s)  Max         Average
+   |-> [/opt/rocm/bin/rocprofv3] Read        4177561.947 3131928.400 4177561.947 3704025.391
+   |-> [/opt/rocm/bin/rocprofv3] Write       2568298.168 664667.382  2568298.168 2435372.531
+   |-> [/opt/rocm/bin/rocprofv3] Copy        3363261.010 1009783.690 3363261.010 3287345.945
+   |-> [/opt/rocm/bin/rocprofv3] Mul         3314009.841 963091.077  3314009.841 3249453.999
+   |-> [/opt/rocm/bin/rocprofv3] Add         3593581.265 1338221.145 3593581.265 3269812.693
+   |-> [/opt/rocm/bin/rocprofv3] Triad       3596068.572 1898866.551 3596068.572 3270426.383
+   |-> [/opt/rocm/bin/rocprofv3] Dot         3664614.082 789812.362  3664614.082 3227909.706
+   |-> [/opt/rocm/bin/rocprofv3] [0;31mE20250320 12:53:30.561356 127065086806080 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4599_kernel_trace.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m[0;31mE20250320 12:53:30.606204 127065086806080 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4599_counter_collection.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m[0;31mE20250320 12:53:30.780138 127065086806080 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4599_agent_info.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m
+[profiling] Current input file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/perfmon/pmc_perf_6.txt
+   |-> [/opt/rocm/bin/rocprofv3] BabelStream
+   |-> [/opt/rocm/bin/rocprofv3] Version: 3.4
+   |-> [/opt/rocm/bin/rocprofv3] Implementation: HIP
+   |-> [/opt/rocm/bin/rocprofv3] Running kernels 2000 times
+   |-> [/opt/rocm/bin/rocprofv3] Precision: float
+   |-> [/opt/rocm/bin/rocprofv3] Array size: 2684.4 MB (=2.7 GB)
+   |-> [/opt/rocm/bin/rocprofv3] Total size: 8053.1 MB (=8.1 GB)
+   |-> [/opt/rocm/bin/rocprofv3] elements per lane 4
+   |-> [/opt/rocm/bin/rocprofv3] chunks per block 4
+   |-> [/opt/rocm/bin/rocprofv3] block count 81920
+   |-> [/opt/rocm/bin/rocprofv3] Using HIP device AMD Instinct MI308X
+   |-> [/opt/rocm/bin/rocprofv3] Driver: 60543482
+   |-> [/opt/rocm/bin/rocprofv3] pciBusID: 6
+   |-> [/opt/rocm/bin/rocprofv3] Validation failed on sum. Error 0.000710522
+   |-> [/opt/rocm/bin/rocprofv3] Sum was 2578811.25 but should be 2576980.25
+   |-> [/opt/rocm/bin/rocprofv3] Function    MB/s        Min (MB/s)  Max         Average
+   |-> [/opt/rocm/bin/rocprofv3] Read        4214824.121 3398371.719 4214824.121 3676840.027
+   |-> [/opt/rocm/bin/rocprofv3] Write       2569131.559 601348.778  2569131.559 2423966.824
+   |-> [/opt/rocm/bin/rocprofv3] Copy        3359892.844 1082329.856 3359892.844 3273766.000
+   |-> [/opt/rocm/bin/rocprofv3] Mul         3318496.538 1069648.504 3318496.538 3240287.013
+   |-> [/opt/rocm/bin/rocprofv3] Add         3592074.509 1271416.572 3592074.509 3269689.874
+   |-> [/opt/rocm/bin/rocprofv3] Triad       3593036.122 1768630.689 3593036.122 3273672.736
+   |-> [/opt/rocm/bin/rocprofv3] Dot         3580719.613 713735.825  3580719.613 3233230.374
+   |-> [/opt/rocm/bin/rocprofv3] [0;31mE20250320 12:54:02.877474 131075801090112 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4606_kernel_trace.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m[0;31mE20250320 12:54:02.922307 131075801090112 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4606_counter_collection.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m[0;31mE20250320 12:54:03.094538 131075801090112 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4606_agent_info.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m
+[profiling] Current input file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/perfmon/pmc_perf_7.txt
+   |-> [/opt/rocm/bin/rocprofv3] BabelStream
+   |-> [/opt/rocm/bin/rocprofv3] Version: 3.4
+   |-> [/opt/rocm/bin/rocprofv3] Implementation: HIP
+   |-> [/opt/rocm/bin/rocprofv3] Running kernels 2000 times
+   |-> [/opt/rocm/bin/rocprofv3] Precision: float
+   |-> [/opt/rocm/bin/rocprofv3] Array size: 2684.4 MB (=2.7 GB)
+   |-> [/opt/rocm/bin/rocprofv3] Total size: 8053.1 MB (=8.1 GB)
+   |-> [/opt/rocm/bin/rocprofv3] elements per lane 4
+   |-> [/opt/rocm/bin/rocprofv3] chunks per block 4
+   |-> [/opt/rocm/bin/rocprofv3] block count 81920
+   |-> [/opt/rocm/bin/rocprofv3] Using HIP device AMD Instinct MI308X
+   |-> [/opt/rocm/bin/rocprofv3] Driver: 60543482
+   |-> [/opt/rocm/bin/rocprofv3] pciBusID: 6
+   |-> [/opt/rocm/bin/rocprofv3] Validation failed on sum. Error 0.000710522
+   |-> [/opt/rocm/bin/rocprofv3] Sum was 2578811.25 but should be 2576980.25
+   |-> [/opt/rocm/bin/rocprofv3] Function    MB/s        Min (MB/s)  Max         Average
+   |-> [/opt/rocm/bin/rocprofv3] Read        4127198.917 3389702.075 4127198.917 3664582.294
+   |-> [/opt/rocm/bin/rocprofv3] Write       2575939.344 636876.175  2575939.344 2421440.663
+   |-> [/opt/rocm/bin/rocprofv3] Copy        3359007.716 1249964.781 3359007.716 3283446.966
+   |-> [/opt/rocm/bin/rocprofv3] Mul         3313805.258 1170108.183 3313805.258 3252276.793
+   |-> [/opt/rocm/bin/rocprofv3] Add         3598139.673 1281528.987 3598139.673 3260001.695
+   |-> [/opt/rocm/bin/rocprofv3] Triad       3581721.788 1475557.021 3581721.788 3267118.542
+   |-> [/opt/rocm/bin/rocprofv3] Dot         3568600.833 726637.645  3568600.833 3221679.850
+   |-> [/opt/rocm/bin/rocprofv3] [0;31mE20250320 12:54:35.143101 133595584723008 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4613_kernel_trace.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m[0;31mE20250320 12:54:35.187801 133595584723008 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4613_counter_collection.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m[0;31mE20250320 12:54:35.357507 133595584723008 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4613_agent_info.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m
+[profiling] Current input file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/perfmon/pmc_perf_8.txt
+   |-> [/opt/rocm/bin/rocprofv3] BabelStream
+   |-> [/opt/rocm/bin/rocprofv3] Version: 3.4
+   |-> [/opt/rocm/bin/rocprofv3] Implementation: HIP
+   |-> [/opt/rocm/bin/rocprofv3] Running kernels 2000 times
+   |-> [/opt/rocm/bin/rocprofv3] Precision: float
+   |-> [/opt/rocm/bin/rocprofv3] Array size: 2684.4 MB (=2.7 GB)
+   |-> [/opt/rocm/bin/rocprofv3] Total size: 8053.1 MB (=8.1 GB)
+   |-> [/opt/rocm/bin/rocprofv3] elements per lane 4
+   |-> [/opt/rocm/bin/rocprofv3] chunks per block 4
+   |-> [/opt/rocm/bin/rocprofv3] block count 81920
+   |-> [/opt/rocm/bin/rocprofv3] Using HIP device AMD Instinct MI308X
+   |-> [/opt/rocm/bin/rocprofv3] Driver: 60543482
+   |-> [/opt/rocm/bin/rocprofv3] pciBusID: 6
+   |-> [/opt/rocm/bin/rocprofv3] Validation failed on sum. Error 0.000710522
+   |-> [/opt/rocm/bin/rocprofv3] Sum was 2578811.25 but should be 2576980.25
+   |-> [/opt/rocm/bin/rocprofv3] Function    MB/s        Min (MB/s)  Max         Average
+   |-> [/opt/rocm/bin/rocprofv3] Read        4249255.905 2975213.940 4249255.905 3733451.107
+   |-> [/opt/rocm/bin/rocprofv3] Write       2579801.805 527541.644  2579801.805 2459487.539
+   |-> [/opt/rocm/bin/rocprofv3] Copy        3375824.618 971397.343  3375824.618 3310545.825
+   |-> [/opt/rocm/bin/rocprofv3] Mul         3318660.666 1122348.066 3318660.666 3268840.785
+   |-> [/opt/rocm/bin/rocprofv3] Add         3603760.835 1397440.080 3603760.835 3264449.163
+   |-> [/opt/rocm/bin/rocprofv3] Triad       3594431.376 1318022.688 3594431.376 3265611.172
+   |-> [/opt/rocm/bin/rocprofv3] Dot         3592149.200 740961.491  3592149.200 3244158.809
+   |-> [/opt/rocm/bin/rocprofv3] [0;31mE20250320 12:55:07.304762 136363668174912 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4620_kernel_trace.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m[0;31mE20250320 12:55:07.349289 136363668174912 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4620_counter_collection.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m[0;31mE20250320 12:55:07.502683 136363668174912 output_stream.cpp:105] Opened result file: /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X/out/pmc_1/TaipeiCI/4620_agent_info.csv
+   |-> [/opt/rocm/bin/rocprofv3] [m
+[roofline] Checking for roofline.csv in /data/yc/20250320_benchtestkit/hbm_bandwidth/workloads/test_hbm_bw/MI308X
+[roofline] No roofline data found. Generating...
