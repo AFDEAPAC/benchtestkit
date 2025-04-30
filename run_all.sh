@@ -64,7 +64,7 @@ echo -e "[-] P2P bandwidth test end\n"
 
 # Paged attention test
 echo -e "[+] Paged attention test start"
-cd "${current_dir%/}/pa_fixed"
+cd "${current_dir%/}/pa"
 bash run_test.sh 2>&1 | tee run_test.log
 run_regression "Paged attention"
 echo -e "[-] Paged attention test end\n"

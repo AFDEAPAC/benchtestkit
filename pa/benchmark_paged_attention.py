@@ -166,7 +166,50 @@ def main(
                         kv_scale,
                     )
                 else:
-                    if vllm_version >= "0.6.7":
+		    if vllm_version >="0.8.3":
+                        paged_attention_custom(
+                            output,
+                            exp_sums,
+                            max_logits,
+                            tmp_output,
+                            query,
+                            key_cache,
+                            value_cache,
+                            num_kv_heads,
+                            scale,
+                            block_tables,
+                            context_lens,
+			    None,
+                            block_size,
+                            max_context_len,
+                            alibi_slopes,
+                            kv_cache_dtype,
+                            torch.tensor(1, dtype=torch.float, device=device),
+                            torch.tensor(1, dtype=torch.float, device=device),
+                            None,
+                        )
+		    elif vllm_version >="0.8.2":
+                        paged_attention_custom(
+                            output,
+                            exp_sums,
+                            max_logits,
+                            tmp_output,
+                            query,
+                            key_cache,
+                            value_cache,
+                            num_kv_heads,
+                            scale,
+                            block_tables,
+                            context_lens,
+                            block_size,
+                            max_context_len,
+                            alibi_slopes,
+                            kv_cache_dtype,
+                            torch.tensor(1, dtype=torch.float, device=device),
+                            torch.tensor(1, dtype=torch.float, device=device),
+                            None,
+                        )
+                    elif vllm_version >= "0.6.7":
                         paged_attention_custom(
                             output,
                             exp_sums,
