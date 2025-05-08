@@ -127,6 +127,8 @@ def main(
 
         # Using default kv_scale
         kv_scale = 1.0
+        _k = torch.tensor(1, dtype=torch.float, device=device)
+        _v = torch.tensor(1, dtype=torch.float, device=device)
 
         for _ in range(num_iters):
             if version == "v1":
@@ -184,8 +186,8 @@ def main(
                             max_context_len,
                             alibi_slopes,
                             kv_cache_dtype,
-                            torch.tensor(1, dtype=torch.float, device=device),
-                            torch.tensor(1, dtype=torch.float, device=device),
+                            _k,
+                            _v,
                             None,
                         )
                     elif vllm_version >="0.8.2":
@@ -205,8 +207,8 @@ def main(
                             max_context_len,
                             alibi_slopes,
                             kv_cache_dtype,
-                            torch.tensor(1, dtype=torch.float, device=device),
-                            torch.tensor(1, dtype=torch.float, device=device),
+                            _k,
+                            _v,
                             None,
                         )
                     elif vllm_version >= "0.6.7":
@@ -226,8 +228,8 @@ def main(
                             max_context_len,
                             alibi_slopes,
                             kv_cache_dtype,
-                            torch.tensor(1, dtype=torch.float, device=device),
-                            torch.tensor(1, dtype=torch.float, device=device),
+                            _k,
+                            _v,
                             None,
                             256,
                         )
