@@ -166,7 +166,7 @@ def main(
                         kv_scale,
                     )
                 else:
-		    if vllm_version >="0.8.3":
+                    if vllm_version >="0.8.3":
                         paged_attention_custom(
                             output,
                             exp_sums,
@@ -179,7 +179,7 @@ def main(
                             scale,
                             block_tables,
                             context_lens,
-			    None,
+                            None,
                             block_size,
                             max_context_len,
                             alibi_slopes,
@@ -188,7 +188,7 @@ def main(
                             torch.tensor(1, dtype=torch.float, device=device),
                             None,
                         )
-		    elif vllm_version >="0.8.2":
+                    elif vllm_version >="0.8.2":
                         paged_attention_custom(
                             output,
                             exp_sums,
