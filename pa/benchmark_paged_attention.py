@@ -1,11 +1,13 @@
 import argparse
 import random
 import time
+from packaging.version import Version
 from typing import Optional
 
 import torch
 import subprocess
 import re
+import vllm
 
 NUM_BLOCKS = 1024
 PARTITION_SIZE = 256
@@ -13,21 +15,14 @@ PARTITION_SIZE = 256
 
 def get_vllm_version():
     try:
-        result = subprocess.run(['pip', 'list'], capture_output=True, text=True)
-        for line in result.stdout.split('\n'):
-            if line.startswith('vllm '):
-                version_string = line.split()[1]
-                match = re.match(r'(\d+\.\d+\.\d+)', version_string)
-                if match:
-                    return match.group(1)
+        return Version(vllm.__version__)
     except Exception as e:
         print(f"Error getting vllm version: {e}")
     return None
 
-
 vllm_version = get_vllm_version()
 
-if vllm_version and vllm_version > "0.4.3":
+if vllm_version and vllm_version > Version("0.4.3"):
     from vllm import _custom_ops as ops
     from vllm._custom_ops import paged_attention_rocm as paged_attention_custom
     from vllm.utils import STR_DTYPE_TO_TORCH_DTYPE, create_kv_caches_with_random
@@ -168,7 +163,7 @@ def main(
                         kv_scale,
                     )
                 else:
-                    if vllm_version >="0.8.3":
+                    if vllm_version >= Version("0.8.3"):
                         paged_attention_custom(
                             output,
                             exp_sums,
@@ -190,7 +185,7 @@ def main(
                             _v,
                             None,
                         )
-                    elif vllm_version >="0.8.2":
+                    elif vllm_version >= Version("0.8.2"):
                         paged_attention_custom(
                             output,
                             exp_sums,
@@ -211,7 +206,7 @@ def main(
                             _v,
                             None,
                         )
-                    elif vllm_version >= "0.6.7":
+                    elif vllm_version >= Version("0.6.7"):
                         paged_attention_custom(
                             output,
                             exp_sums,
@@ -233,7 +228,7 @@ def main(
                             None,
                             256,
                         )
-                    elif vllm_version > "0.6.4":
+                    elif vllm_version > Version("0.6.4"):
                         paged_attention_custom(
                             output,
                             exp_sums,
@@ -255,7 +250,7 @@ def main(
                             None,
                             256,
                         )
-                    elif vllm_version > "0.4.3":
+                    elif vllm_version > Version("0.4.3"):
                         paged_attention_custom(
                             output,
                             exp_sums,
