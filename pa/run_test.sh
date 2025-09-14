@@ -3,7 +3,10 @@
 # Run the pa_config.sh script and capture its output
 output=$(bash pa_config.sh)
 
-rm benchmark_paged_attention.xlsx
+if [ -f benchmark_paged_attention.xlsx ]; then
+    echo "Removing existing benchmark_paged_attention.xlsx"
+    rm benchmark_paged_attention.xlsx
+fi
 
 # Pass the output to Python for parsing and generating the Excel file
 python3 - <<EOF

@@ -73,7 +73,7 @@ if not os.path.exists(report_dir):
 create_new_workbook(output_report)
 
 # Call the function to execute the shell commands
-# execute_shell_commands(commands)
+execute_shell_commands(commands)
 
 print("analysis and save log... ")
 

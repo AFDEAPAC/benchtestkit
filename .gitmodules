@@ -1,0 +1,3 @@
+[submodule "pcie_bandwidth/TransferBench"]
+	path = pcie_bandwidth/TransferBench
+	url = https://github.com/ROCm/TransferBench.git

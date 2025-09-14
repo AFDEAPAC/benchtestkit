@@ -3,7 +3,7 @@ import os
 import pandas as pd
 import subprocess
 
-os.system("rm p2p_bandwidth_report.xlsx")
+os.system("rm -f p2p_bandwidth_report.xlsx")
 
 # Helper function to execute command and capture output
 def run_command(command):

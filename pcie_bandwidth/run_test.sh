@@ -1,13 +1,18 @@
-#!/bin/bash
-
-# Modify
-
+#!/usr/bin/env bash
 
 # Run the run.sh script and capture its output
-chmod +x TransferBench/TransferBench
+if [ ! -f TransferBench/build/TransferBench ]; then
+    echo "Error: TransferBench binary not found!"
+    exit 1
+fi
+
+chmod +x TransferBench/build/TransferBench
 output=$(bash run.sh)
 
-rm pcie_bandwidth_report.xlsx
+if [ -f pcie_bandwidth_report.xlsx ]; then
+    echo "Removing existing pcie_bandwidth_report.xlsx"
+    rm pcie_bandwidth_report.xlsx
+fi
 
 # Pass the output to Python for parsing and generating the Excel file
 python3 - <<EOF
