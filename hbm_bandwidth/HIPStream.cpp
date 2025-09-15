@@ -469,6 +469,7 @@ struct Reducer {
 #if defined(__HIP_PLATFORM_NVCC__)
     constexpr unsigned int warpSize = 32;
 #endif
+    static const int warpSize = __AMDGCN_WAVEFRONT_SIZE;
     constexpr bool is_same_warp{n <= warpSize * 2};
     if (static_cast<int>(threadIdx.x) < n / 2)
     {
