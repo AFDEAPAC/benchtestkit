@@ -8,6 +8,6 @@ hbm_bandwidth/hip-stream
 p2p_bandwidth/p2p_bandwidth_report.xlsx
 p2p_bandwidth/p2pBandwidthLatencyTest/p2pBandwidthLatencyTest
 pcie_bandwidth/pcie_bandwidth_report.xlsx
-pcie_bandwidth/TransferBench/build/*
+pcie_bandwidth/build/*
 pcie_bandwidth/TransferBench/TransferBench
 report.csv
