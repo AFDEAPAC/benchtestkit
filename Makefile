@@ -1,12 +1,12 @@
-ALL: p2p_bandwidth pcie_bandwidth
+SUBDIRS = hbm_bandwidth p2p_bandwidth pcie_bandwidth
+.PHONY: $(SUBDIRS)
 
-p2p_bandwidth:
-	make -C p2p_bandwidth/p2pBandwidthLatencyTest -j($nproc)
+all: $(SUBDIRS)
 
-pcie_bandwidth:
-	git submodule sync
-	git submodule update --init --recursive
-	mkdir -p pcie_bandwidth/TransferBench/build
-	cd pcie_bandwidth/TransferBench/build
-	CXX=/opt/rocm/bin/hipcc cmake -DGPU_TARGETS=gfx942 ..
-	make -j($nproc)
+$(SUBDIRS):
+	$(MAKE) -C $@
+
+clean:
+	for dir in $(SUBDIRS); do \
+		$(MAKE) -C $$dir clean; \
+	done

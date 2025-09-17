@@ -1,11 +1,5 @@
 #!/bin/bash
 
-## Clear
-rm -f hip-stream
-
-## Build
-make -f ./HIP.make DWORDS_PER_LANE=4 NONTEMPORAL=1 CHUNKS_PER_BLOCK=4 TBSIZE=512
-
 ## Define function
 execute() {
   echo "Running hip-stream..."

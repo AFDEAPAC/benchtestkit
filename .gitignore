@@ -7,6 +7,7 @@ gemm_test/report/*
 hbm_bandwidth/hip-stream
 p2p_bandwidth/p2p_bandwidth_report.xlsx
 p2p_bandwidth/p2pBandwidthLatencyTest/p2pBandwidthLatencyTest
+p2p_bandwidth/p2pBandwidthLatencyTest/p2pBandwidthLatencyTest.cu_v2-hip-amdgcn-amd-amdhsa-gfx[0-9]*.out
 pcie_bandwidth/pcie_bandwidth_report.xlsx
 pcie_bandwidth/build/*
 pcie_bandwidth/TransferBench/TransferBench
