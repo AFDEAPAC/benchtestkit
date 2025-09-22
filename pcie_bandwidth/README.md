@@ -4,10 +4,7 @@
 
 ```shell
 git submodule update --init --recursive
-mkdir -p TransferBench/build
-cd TransferBench/build
-CXX=/opt/rocm/bin/hipcc cmake -DGPU_TARGETS=gfx942 ..
-make -j
+make
 ```
 
 ## Execute
@@ -21,8 +18,7 @@ make -j
 ## Manual commands
 
 ```shell
-cd TransferBench/build
-./TransferBench pcie_unidi_peak.cfg 
-./TransferBench cmdline 2G "1 9 (N0->G0->C0)"
+./build/TransferBench pcie_unidi_peak.cfg
+./build/TransferBench cmdline 2G "1 9 (N0->G0->C0)"
 ```
 
