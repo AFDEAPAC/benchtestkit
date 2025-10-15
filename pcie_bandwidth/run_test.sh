@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 
 # Run the run.sh script and capture its output
-if [ ! -f TransferBench/build/TransferBench ]; then
+if [ ! -f build/TransferBench ]; then
     echo "Error: TransferBench binary not found!"
     exit 1
 fi
 
-chmod +x TransferBench/build/TransferBench
+chmod +x build/TransferBench
 output=$(bash run.sh)
 
 if [ -f pcie_bandwidth_report.xlsx ]; then
