@@ -8,6 +8,17 @@ hbm_bandwidth/hip-stream
 p2p_bandwidth/p2p_bandwidth_report.xlsx
 p2p_bandwidth/p2pBandwidthLatencyTest/p2pBandwidthLatencyTest
 p2p_bandwidth/p2pBandwidthLatencyTest/p2pBandwidthLatencyTest.cu_v2-hip-amdgcn-amd-amdhsa-gfx[0-9]*.out
+p2p_bandwidth/p2pBandwidthLatencyTest/p2pBandwidthLatencyTest.cu_v2-hip-amdgcn-amd-amdhsa-gfx942.bc
+p2p_bandwidth/p2pBandwidthLatencyTest/p2pBandwidthLatencyTest.cu_v2-hip-amdgcn-amd-amdhsa-gfx942.hipi
+p2p_bandwidth/p2pBandwidthLatencyTest/p2pBandwidthLatencyTest.cu_v2-hip-amdgcn-amd-amdhsa-gfx942.o
+p2p_bandwidth/p2pBandwidthLatencyTest/p2pBandwidthLatencyTest.cu_v2-hip-amdgcn-amd-amdhsa-gfx942.out
+p2p_bandwidth/p2pBandwidthLatencyTest/p2pBandwidthLatencyTest.cu_v2-hip-amdgcn-amd-amdhsa-gfx942.s
+p2p_bandwidth/p2pBandwidthLatencyTest/p2pBandwidthLatencyTest.cu_v2-host-x86_64-unknown-linux-gnu.bc
+p2p_bandwidth/p2pBandwidthLatencyTest/p2pBandwidthLatencyTest.cu_v2-host-x86_64-unknown-linux-gnu.hipi
+p2p_bandwidth/p2pBandwidthLatencyTest/p2pBandwidthLatencyTest.cu_v2-host-x86_64-unknown-linux-gnu.o
+p2p_bandwidth/p2pBandwidthLatencyTest/p2pBandwidthLatencyTest.cu_v2-host-x86_64-unknown-linux-gnu.s
+p2p_bandwidth/p2pBandwidthLatencyTest/p2pBandwidthLatencyTest.cu_v2.cpp-hip-amdgcn-amd-amdhsa.hipfb
+pa/benchmark_paged_attention.xlsx
 pcie_bandwidth/pcie_bandwidth_report.xlsx
 pcie_bandwidth/build/*
 pcie_bandwidth/TransferBench/TransferBench
