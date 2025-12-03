@@ -47,7 +47,7 @@ for combination in "${combinations[@]}"; do
     result=$(eval "$cmd" | tail -1)
 
     result_without_spaces=$(echo "$result" | tr -d ' ')
-    substring_after_second_last_comma=$(echo "$result_without_spaces" | awk -F, '{print $(NF-1) "," $NF}')
-    echo $substring_after_second_last_comma
+    substring_after_last_three_commas=$(echo "$result_without_spaces" | awk -F, '{print $(NF-2) "," $(NF-1) "," $NF}')
+    echo $substring_after_last_three_commas
 
 done

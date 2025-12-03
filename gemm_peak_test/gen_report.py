@@ -52,9 +52,15 @@ def extract_and_store_gemm_hipblaslt_mnk(log_file_path, excel_file_path, workshe
         if line in ['fp16', 'bf16','fp64', 'fp8', 'fp32', 'tf32', 'int8']:
             current_datatype = line
         else:
-            gflops, latency = map(float, line.split(','))
-            tflops = round(gflops / 1000, 3)
-            data.append([current_datatype, tflops, latency])
+            info_arr = line.split(',')
+            if current_datatype in ['fp16', 'bf16','fp64']:
+                gflops = float(info_arr[-2])
+                latency = float(info_arr[-1])
+            else:
+                gflops = float(info_arr[-3])
+                latency = float(info_arr[-1])
+            # tflops = round(gflops / 1000, 3)
+            data.append([current_datatype, gflops, latency])
     df = pd.DataFrame(data, columns=['datatype', 'Tflops', 'latency (us)'])
 
     gen_csv_report(data, csv_report)

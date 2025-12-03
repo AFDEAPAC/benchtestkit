@@ -78,8 +78,10 @@ def extract_and_store_gemm_hipblaslt_mnk(log_file_path, excel_file_path, workshe
         line_gflops_latency = lines[i + 1].strip()
         if not line_gflops_latency:
             continue 
-        gflops, latency = map(float, line_gflops_latency.split(','))
+        info_arr = line_gflops_latency.split(',')
+        gflops = float(info_arr[-3])
         tflops = round(gflops / 1000, 3)
+        latency = float(info_arr[-1])
 
         data.append([m, n, k, tflops, latency])
 
