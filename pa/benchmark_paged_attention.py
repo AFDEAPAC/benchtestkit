@@ -5,8 +5,6 @@ from packaging.version import Version
 from typing import Optional
 
 import torch
-import subprocess
-import re
 import vllm
 
 NUM_BLOCKS = 1024
@@ -22,7 +20,11 @@ def get_vllm_version():
 
 vllm_version = get_vllm_version()
 
-if vllm_version and vllm_version > Version("0.4.3"):
+if vllm_version and vllm_version >= Version("0.11.0"):
+    from vllm import _custom_ops as ops
+    from vllm._custom_ops import paged_attention_rocm as paged_attention_custom
+    from vllm.utils.torch_utils import STR_DTYPE_TO_TORCH_DTYPE, create_kv_caches_with_random
+elif vllm_version and vllm_version > Version("0.4.3"):
     from vllm import _custom_ops as ops
     from vllm._custom_ops import paged_attention_rocm as paged_attention_custom
     from vllm.utils import STR_DTYPE_TO_TORCH_DTYPE, create_kv_caches_with_random
