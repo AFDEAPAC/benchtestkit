@@ -49,18 +49,13 @@ def extract_and_store_gemm_hipblaslt_mnk(log_file_path, excel_file_path, workshe
     data = []
     for line in lines:
         line = line.strip()
-        if line in ['fp16', 'bf16','fp64', 'fp8', 'fp32', 'tf32', 'int8']:
-            current_datatype = line
-        else:
-            info_arr = line.split(',')
-            if current_datatype in ['fp16', 'bf16','fp64']:
-                gflops = float(info_arr[-2])
-                latency = float(info_arr[-1])
-            else:
-                gflops = float(info_arr[-3])
-                latency = float(info_arr[-1])
-            # tflops = round(gflops / 1000, 3)
-            data.append([current_datatype, gflops, latency])
+        try:
+            current_datatype, gflops, _, latency = line.split(',')
+            tflops = round(float(gflops) / 1000, 3)
+            data.append([current_datatype, tflops, float(latency)])
+        except Exception as e:
+            print(f"Skipping line due to error: {e}")
+            continue
     df = pd.DataFrame(data, columns=['datatype', 'Tflops', 'latency (us)'])
 
     gen_csv_report(data, csv_report)
