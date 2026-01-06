@@ -6,8 +6,8 @@ datatypes=("fp16" "bf16" "fp64" "fp8" "fp32" "int8" "tf32")
 mkdir -p logs
 
 base_args=(
-  HIP_FORCE_DEV_KERNARG=1
   hipblaslt-bench
+  --device 0
   --initialization trig_float
   -m 8192 -n 8192 -k 8192
   --iters 10
