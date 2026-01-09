@@ -21,16 +21,17 @@ output = """$output"""
 lines = output.strip().split("\\n")
 
 # Regular expression to extract required fields
-pattern = r"^### Flash2 fwd, b:1, h:(\d+)/(\d+), s:(\d+)/(\d+) d:(\d+)/(\d+), causal:True, ([0-9.]+) ms, ([0-9.]+) TFLOPs/s,"
+pattern = r"^### Flash2 fwd, b:(\d+), h:(\d+)/(\d+), s:(\d+)/(\d+) d:(\d+)/(\d+), causal:True, ([0-9.]+) ms, ([0-9.]+) TFLOPs/s,"
 
 # Extract data
 rows = []
 for line in lines:
     match = re.match(pattern, line)
     if match:
-        q_head, kv_head, bs_seq, _, head_dim, _, runtime, tflops = match.groups()
+        batch_size, q_head, kv_head, bs_seq, _, head_dim, _, runtime, tflops = match.groups()
         rows.append({
-            "BS*Seq": bs_seq,
+            "BS": batch_size,
+            "Seq": bs_seq,
             "HeadDim": head_dim,
             "Q_Head": q_head,
             "KV_Head": kv_head,

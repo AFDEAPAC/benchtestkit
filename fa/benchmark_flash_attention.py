@@ -33,17 +33,79 @@ if __name__ == "__main__":
     device = 'cuda'
     dtype = torch.float16
 
-    bs_seqlen_vals = [(1, 8192)]
-    causal_vals = [True]
-    headdim_vals = [128]
-    dim = 2048
+    # Extended test combinations
+    # Format: (batch_size, seq_len, nhead_q, nhead_kv, head_dim)
+    test_configs = [
+        # batch_size=1, seq_len=1024
+        (1, 1024, 16, 1, 128),
+        (1, 1024, 16, 2, 128),
+        (1, 1024, 32, 2, 128),
+        (1, 1024, 64, 4, 128),
+        (1, 1024, 64, 8, 128),
+        (1, 1024, 128, 8, 128),
+        # batch_size=1, seq_len=2048
+        (1, 2048, 16, 1, 128),
+        (1, 2048, 16, 2, 128),
+        (1, 2048, 32, 2, 128),
+        (1, 2048, 64, 4, 128),
+        (1, 2048, 64, 8, 128),
+        (1, 2048, 128, 8, 128),
+        # batch_size=1, seq_len=8192
+        (1, 8192, 16, 1, 128),
+        (1, 8192, 16, 2, 128),
+        (1, 8192, 32, 2, 128),
+        (1, 8192, 64, 4, 128),
+        (1, 8192, 64, 8, 128),
+        (1, 8192, 128, 8, 128),
+        # batch_size=4, seq_len=1024
+        (4, 1024, 16, 1, 128),
+        (4, 1024, 16, 2, 128),
+        (4, 1024, 32, 2, 128),
+        (4, 1024, 64, 4, 128),
+        (4, 1024, 64, 8, 128),
+        (4, 1024, 128, 8, 128),
+        # batch_size=4, seq_len=2048
+        (4, 2048, 16, 1, 128),
+        (4, 2048, 16, 2, 128),
+        (4, 2048, 32, 2, 128),
+        (4, 2048, 64, 4, 128),
+        (4, 2048, 64, 8, 128),
+        (4, 2048, 128, 8, 128),
+        # batch_size=4, seq_len=8192
+        (4, 8192, 16, 1, 128),
+        (4, 8192, 16, 2, 128),
+        (4, 8192, 32, 2, 128),
+        (4, 8192, 64, 4, 128),
+        (4, 8192, 64, 8, 128),
+        (4, 8192, 128, 8, 128),
+        # batch_size=8, seq_len=1024
+        (8, 1024, 16, 1, 128),
+        (8, 1024, 16, 2, 128),
+        (8, 1024, 32, 2, 128),
+        (8, 1024, 64, 4, 128),
+        (8, 1024, 64, 8, 128),
+        (8, 1024, 128, 8, 128),
+        # batch_size=8, seq_len=2048
+        (8, 2048, 16, 1, 128),
+        (8, 2048, 16, 2, 128),
+        (8, 2048, 32, 2, 128),
+        (8, 2048, 64, 4, 128),
+        (8, 2048, 64, 8, 128),
+        (8, 2048, 128, 8, 128),
+        # batch_size=8, seq_len=8192
+        (8, 8192, 16, 1, 128),
+        (8, 8192, 16, 2, 128),
+        (8, 8192, 32, 2, 128),
+        (8, 8192, 64, 4, 128),
+        (8, 8192, 64, 8, 128),
+        (8, 8192, 128, 8, 128),
+    ]
+
+    causal = True
     dropout_p = 0.0
-    nheads_vals = [(16, 16), (32, 32), (32, 4), (52, 4), (16, 2), (26, 2), (8, 1), (13, 1)]
 
-    methods = (["Flash2"])
+    print(f"Total test configurations: {len(test_configs)}")
+    print("=" * 80)
 
-    causal = causal_vals[0]
-    for nheads_q, nheads_k in nheads_vals:
-        for headdim in headdim_vals:
-            for batch_size, seqlen in bs_seqlen_vals:
-                benchmark(batch_size, seqlen, headdim, nheads_q, nheads_k, dropout_p, causal, device, dtype, repeats)
+    for batch_size, seqlen, nheads_q, nheads_k, headdim in test_configs:
+        benchmark(batch_size, seqlen, headdim, nheads_q, nheads_k, dropout_p, causal, device, dtype, repeats)

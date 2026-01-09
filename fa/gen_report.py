@@ -21,8 +21,10 @@ if os.path.exists(report_file_path):
 
 with open(report_file_path, "w", newline='') as csvfile:
     writer = csv.writer(csvfile)
-    writer.writerow(["bs_seq", "head_dim", "q_head", "kv_head", "runtime", "tflops_per_s"])
+    writer.writerow(["batch_size", "seq_len", "head_dim", "q_head", "kv_head", "runtime", "tflops_per_s"])
     for row_index, row in enumerate(sheet.iter_rows(values_only=True), start=1):
         if row_index == 1:
             continue
+        # Assuming the Excel has columns: bs_seq, head_dim, q_head, kv_head, runtime, tflops_per_s
+        # We need to split bs_seq into batch_size and seq_len
         writer.writerow(row)
