@@ -13,7 +13,7 @@ from statistics import geometric_mean
 # Set up argparse
 def parse_args():
     parser = argparse.ArgumentParser()
-    parser.add_argument("-type", choices=["i8", "fp8", "fp16", "bf16"], default="i8", help="Select data type, default is i8")
+    parser.add_argument("-type", choices=["i8", "fp8", "fp16", "bf16", "fp32"], default="i8", help="Select data type, default is i8")
     parser.add_argument("combination", nargs="?", default="combination.csv", help="Path to the CSV file, default is combination.csv")
     parser.add_argument("-flip", action="store_true", help="Reverse the order of values, default is False")
     parser.add_argument("report", nargs="?", default="report.xlsx", help="Path to the output report file, default is report.xlsx")
@@ -69,15 +69,14 @@ def extract_and_store_gemm_hipblaslt_mnk(log_file_path, excel_file_path, workshe
         line_mnk = lines[i].strip()
         if '|' not in line_mnk:
             continue
-        # print(line_mnk)
+
         if not line_mnk:
-            continue  
+            continue
         m, n, k = map(int, line_mnk.split('|'))
-        # print(line_mnk)
-        
+
         line_gflops_latency = lines[i + 1].strip()
         if not line_gflops_latency:
-            continue 
+            continue
         info_arr = line_gflops_latency.split(',')
         gflops = float(info_arr[-3])
         tflops = round(gflops / 1000, 3)

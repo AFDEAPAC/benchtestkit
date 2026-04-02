@@ -34,6 +34,9 @@ for combination in "${combinations[@]}"; do
         bf16)
             cmd="HIP_VISIBLE_DEVICES=7 HIP_FORCE_DEV_KERNARG=1 hipblaslt-bench -m $m -n $n -k $k --alpha 1 --beta 0 -r bf16_r --iters 100 --cold_iters $cold_iters --transA N --transB N --initialization trig_float --rotating 512"
             ;;
+        fp32)
+            cmd="HIP_VISIBLE_DEVICES=7 HIP_FORCE_DEV_KERNARG=1 hipblaslt-bench -m $m -n $n -k $k --alpha 1 --beta 0 -r f32_r --iters 100 --cold_iters $cold_iters --transA N --transB N --initialization trig_float --rotating 512"
+            ;;
         *)
             echo "Unknown data_type: $data_type"
             exit 1
