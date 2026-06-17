@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "benchtestkit"
+version = "0.1.0"
+description = "A pluggable ROCm software-stack benchmarking harness."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "pydantic>=2.6",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+# Human-facing wide CSV / report convenience helpers.
+report = ["pandas>=2.1"]
+dev = [
+    "ruff>=0.4",
+    "mypy>=1.10",
+    "pytest>=8.0",
+    "types-PyYAML>=6.0",
+]
+
+[project.scripts]
+benchtestkit = "benchtestkit.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["benchtestkit*", "benchmarks*"]
+
+[tool.ruff]
+# Google Python Style Guide: 80-character lines, 4-space indent.
+line-length = 80
+target-version = "py310"
+# Legacy sources, run outputs, and vendored native code are not linted.
+# `benchmark_*.py` are verbatim workload scripts run via subprocess (never
+# imported), so they are exempt from the project's Python style; plugin entry
+# points are named `benchmark.py` (no underscore) and are still checked.
+extend-exclude = ["old", "runs", "vendor", "**/benchmark_*.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "D"]
+# D203/D213 conflict with the Google docstring convention selected below.
+ignore = ["D203", "D213"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+# Tests do not require docstrings; sample-output fixtures may exceed line length.
+"tests/*" = ["D", "E501"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+# Verbatim workload scripts (run via subprocess, never imported) are not typed.
+exclude = '(/benchmark_[^/]*\.py$|^old/|^vendor/)'
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

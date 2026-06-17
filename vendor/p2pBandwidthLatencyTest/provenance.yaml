@@ -1,0 +1,24 @@
+# Provenance for the vendored p2pBandwidthLatencyTest native component.
+
+component: p2pBandwidthLatencyTest
+
+source:
+  # HIP port of the CUDA sample of the same name; no clean upstream tracked the
+  # local HIP modifications, so it is vendored rather than added as a submodule.
+  origin: "internal (HIP port of NVIDIA cuda-samples p2pBandwidthLatencyTest)"
+  commit: "unknown"
+  vendored_on: "2026-06-17"
+
+# Local modifications applied on top of the source, if any.
+local_modifications:
+  - "Ported the CUDA sample to HIP (built from p2pBandwidthLatencyTest.cu_v2.cpp)."
+  - "Makefile targets ROCm/hipcc with GPU_TARGETS (default gfx942)."
+
+# Candidate upstream to promote this to a submodule in the future.
+upstream_candidate: "https://github.com/NVIDIA/cuda-samples"
+
+# Build entry point relative to this component directory.
+build:
+  command: "make"
+  # Override the GPU arch with e.g. `GPU_TARGETS=gfx950 make`.
+  binary: "p2pBandwidthLatencyTest"

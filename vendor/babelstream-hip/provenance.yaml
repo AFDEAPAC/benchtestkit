@@ -1,0 +1,23 @@
+# Provenance for the vendored BabelStream (HIP backend) native component.
+
+component: babelstream-hip
+
+source:
+  # Trimmed copy of BabelStream's HIP backend (only the files the HBM bandwidth
+  # benchmark builds), vendored because the local copy carries build-flag tuning.
+  origin: "https://github.com/UoB-HPC/BabelStream"
+  commit: "unknown"
+  vendored_on: "2026-06-17"
+
+# Local modifications applied on top of the source, if any.
+local_modifications:
+  - "Kept only the HIP backend sources (main.cpp, HIPStream.cpp/.h, Stream.h, ValidationStream.hpp, HIP.make)."
+  - "Makefile builds with DWORDS_PER_LANE=4 NONTEMPORAL=1 CHUNKS_PER_BLOCK=4 TBSIZE=512."
+
+# Candidate upstream to promote this to a submodule in the future.
+upstream_candidate: "https://github.com/UoB-HPC/BabelStream"
+
+# Build entry point relative to this component directory.
+build:
+  command: "make"
+  binary: "hip-stream"

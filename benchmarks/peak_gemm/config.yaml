@@ -1,0 +1,14 @@
+# Peak GEMM throughput via hipblaslt-bench.
+#
+# The workload is preserved verbatim: one peak-shaped GEMM per data type
+# (fp16/bf16/fp64/fp8/fp32/int8/tf32). The dtype set and shapes live in the thin
+# run_gemm_peak.sh template, NOT here; run() invokes that script directly and
+# reads no command keys from this file.
+
+# Plugin identity; must match GemmPeakBenchmark.name. Do not change.
+name: peak_gemm
+
+regression:
+  tolerances:
+    # Higher-is-better factor (<1): a value below baseline*factor fails the gate.
+    tflops: 0.95

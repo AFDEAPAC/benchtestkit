@@ -1,0 +1,21 @@
+# GPU peer-to-peer bandwidth via p2pBandwidthLatencyTest.
+#
+# The workload is preserved verbatim: the test is run unidirectionally and then
+# with --bi; both passes emit GB/s bandwidth matrices (P2P disabled and
+# enabled). One record per ordered GPU pair per matrix.
+
+# Plugin identity; must match P2pBandwidthBenchmark.name. Do not change.
+name: p2p_bandwidth
+
+command:
+  # binary: the p2pBandwidthLatencyTest executable (built from
+  #   vendor/p2pBandwidthLatencyTest; see vendor/README.md). The plugin runs it
+  #   once plain and once with `--bi`; the matrices and GPU set are fixed by the
+  #   tool, so this is the only command key it reads.
+  binary: p2pBandwidthLatencyTest
+
+regression:
+  tolerances:
+    # Higher-is-better factor (<1): a value below baseline*factor fails. Only
+    # this matrix is gated; the other three matrices are recorded but not gated.
+    bidirectional_p2p_bw_enable: 0.95

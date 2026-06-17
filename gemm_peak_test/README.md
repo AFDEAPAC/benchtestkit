@@ -1,2 +1,0 @@
-## Execute
-* bash run.sh

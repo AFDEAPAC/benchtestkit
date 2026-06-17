@@ -1,0 +1,48 @@
+# Paged-attention kernel latency.
+#
+# Each parameter point runs the vendored benchmark_paged_attention.py and reports
+# the decode-phase kernel latency in microseconds. Fixed across points:
+# block_size=16, context_len=8192, head_size=128, dtype half, query length 1.
+
+# Plugin identity; must match PagedAttentionBenchmark.name. Do not change.
+name: paged_attention
+
+# Backend for the paged-attention kernel (default aiter):
+#   aiter - aiter.paged_attention_rocm; no extra install in the image.
+#   vllm  - requires a manual ROCm vLLM install (see README); the plugin adds
+#           --custom-paged-attn automatically for this backend.
+backend: aiter
+
+command:
+  # script: vendored workload, resolved relative to this plugin dir.
+  script: benchmark_paged_attention.py
+
+# Fixed kernel dimensions, identical for every parameter point below:
+block_size: 16    # paged KV-cache block size (tokens per block)
+context_len: 8192 # KV-cache length (tokens) each query attends over
+head_size: 128    # per-head dimension
+
+# Parameter matrix: one workload run (one latency record) per entry. Each point
+# varies (batch_size, num_query_heads, num_kv_heads); q_head>kv_head exercises
+# grouped/multi-query attention. Add or remove entries to change the matrix.
+parameters:
+  - { batch_size: 1, q_head: 16, kv_head: 16 }
+  - { batch_size: 1, q_head: 32, kv_head: 32 }
+  - { batch_size: 1, q_head: 32, kv_head: 4 }
+  - { batch_size: 64, q_head: 32, kv_head: 4 }
+  - { batch_size: 1, q_head: 52, kv_head: 4 }
+  - { batch_size: 64, q_head: 52, kv_head: 4 }
+  - { batch_size: 1, q_head: 16, kv_head: 2 }
+  - { batch_size: 64, q_head: 16, kv_head: 2 }
+  - { batch_size: 1, q_head: 26, kv_head: 2 }
+  - { batch_size: 64, q_head: 26, kv_head: 2 }
+  - { batch_size: 1, q_head: 8, kv_head: 1 }
+  - { batch_size: 64, q_head: 8, kv_head: 1 }
+  - { batch_size: 1, q_head: 13, kv_head: 1 }
+  - { batch_size: 64, q_head: 13, kv_head: 1 }
+
+regression:
+  tolerances:
+    # Lower-is-better factor (>1): a latency above baseline*factor fails the
+    # gate. Lower toward 1.0 to tighten, raise to loosen.
+    latency: 1.05

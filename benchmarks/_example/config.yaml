@@ -1,0 +1,24 @@
+# Reference benchmark configuration.
+#
+# A real benchmark declares its parameter matrix, the command template (simple
+# cases use this declarative form; complex env/arg matrices use a thin .sh), and
+# the per-metric regression tolerances consumed by the `local` backend.
+
+name: example
+
+# Declarative command template. Placeholders in {braces} are filled per
+# parameter point. For complex cases, point to a thin .sh instead.
+command:
+  template: "echo m={m} n={n}"
+  env: {}
+
+# Parameter matrix: the cartesian product (or explicit list) of points to run.
+parameters:
+  - { m: 1024, n: 1024 }
+  - { m: 2048, n: 2048 }
+
+# Per-metric relative tolerance for the local regression backend.
+# A measured value is a regression if it exceeds baseline * tolerance.
+regression:
+  tolerances:
+    latency: 1.05

@@ -1,0 +1,30 @@
+# PCIe host<->device bandwidth via TransferBench.
+#
+# The workload is preserved verbatim: TransferBench runs the unidirectional peak
+# config, which emits 8 host-to-device then 8 device-to-host "GB/s (sum)" lines.
+
+# Plugin identity; must match PcieBandwidthBenchmark.name. Do not change.
+name: pcie_bandwidth
+
+command:
+  # TransferBench is built from the ROCm/TransferBench submodule (see
+  # vendor/README.md); the config file ships next to this plugin. The plugin
+  # prefers vendor/TransferBench/build/TransferBench and falls back to `binary`.
+  #
+  # template: how the command line is assembled from `binary` and `cfg`.
+  #   Placeholders: {binary} and {cfg}. Default: "{binary} {cfg}".
+  template: "{binary} {cfg}"
+  # binary: fallback TransferBench executable used only when the vendored build
+  #   is absent (i.e. vendor/TransferBench/build/TransferBench does not exist).
+  binary: TransferBench
+  # cfg: TransferBench config file (resolved relative to this plugin dir). It
+  #   defines the fixed set of single-direction CPU<->GPU transfers; swap in a
+  #   different .cfg to change the transfer set.
+  cfg: pcie_unidi_peak.cfg
+
+regression:
+  tolerances:
+    # Higher-is-better factors (<1): a measured value below baseline*factor
+    # fails the gate. Raise toward 1.0 to tighten, lower to loosen.
+    h2d_bandwidth: 0.95
+    d2h_bandwidth: 0.95

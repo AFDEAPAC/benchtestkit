@@ -1,0 +1,27 @@
+# Provenance template for a vendored native component.
+#
+# Use this when a benchmark depends on native source that has NO clean upstream
+# to track as a git submodule (submodules are preferred; see DESIGN.md §10).
+# Copy to vendor/<component>/provenance.yaml and fill in. When a suitable
+# upstream is found later, promote the component to a submodule and remove this.
+
+component: example-native-bench
+
+source:
+  # Where the code came from (repo URL, tarball URL, or "internal").
+  origin: "https://example.invalid/some/repo"
+  # Pinned revision; never "latest".
+  commit: "0000000000000000000000000000000000000000"
+  # When it was vendored (YYYY-MM-DD).
+  vendored_on: "2026-06-17"
+
+# Local modifications applied on top of the source, if any.
+local_modifications:
+  - "none"
+
+# Candidate upstream to promote this to a submodule in the future.
+upstream_candidate: null
+
+# Build entry point relative to this component directory.
+build:
+  command: "make"
