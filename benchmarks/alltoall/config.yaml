@@ -1,0 +1,34 @@
+# RCCL all-to-all bandwidth sweep.
+#
+# The workload is preserved verbatim: for each (np, size) point, mpirun launches
+# alltoall_perf with half precision. The gated metric is out-of-place busbw.
+
+# Plugin identity; must match AlltoallBenchmark.name. Do not change.
+name: alltoall
+
+command:
+  # template: the mpirun command line per sweep point. Placeholders {np},
+  #   {binary}, {size} are filled from the values below / each sweep point.
+  #   Edit flags here to change e.g. binding, datatype (-d) or op factor (-f).
+  template: "NCCL_DEBUG=WARN mpirun --bind-to numa -np {np} {binary} -b {size} -e {size} -f 2 -g 1 -d half"
+  # binary: the RCCL perf executable (ships with ROCm/RCCL).
+  binary: alltoall_perf
+
+# np_values: process (GPU) counts to sweep. Add/remove entries to change the
+#   sweep, e.g. [8] for a single point.
+np_values: [2, 4, 8]
+# sizes: message sizes in bytes, swept against every np value. The full sweep is
+#   the cartesian product np_values x sizes (one mpirun per point).
+sizes:
+  - 134217728   # 128 MiB
+  - 218103808   # 208 MiB
+  - 536870912   # 512 MiB
+  - 1073741824  # 1 GiB
+  - 2147483648  # 2 GiB
+  - 4294967296  # 4 GiB
+  - 8589934592  # 8 GiB
+
+regression:
+  tolerances:
+    # Higher-is-better factor (<1): a value below baseline*factor fails the gate.
+    out_of_place_busbw: 0.95

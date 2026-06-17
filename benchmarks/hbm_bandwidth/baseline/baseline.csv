@@ -1,0 +1,8 @@
+run_id,benchmark,variant,params_json,metric,value,unit
+baseline,hbm_bandwidth,,"{""function"":""Read""}",bandwidth,4767097.789,MB/s
+baseline,hbm_bandwidth,,"{""function"":""Write""}",bandwidth,2739155.638,MB/s
+baseline,hbm_bandwidth,,"{""function"":""Copy""}",bandwidth,3484739.011,MB/s
+baseline,hbm_bandwidth,,"{""function"":""Mul""}",bandwidth,3415144.972,MB/s
+baseline,hbm_bandwidth,,"{""function"":""Add""}",bandwidth,3682484.17,MB/s
+baseline,hbm_bandwidth,,"{""function"":""Triad""}",bandwidth,3619856.213,MB/s
+baseline,hbm_bandwidth,,"{""function"":""Dot""}",bandwidth,4068423.486,MB/s

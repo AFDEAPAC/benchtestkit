@@ -1,0 +1,15 @@
+---
+description: When producing test results, writing CSV, or defining output/run directories, follow the result schema spec.
+globs: benchtestkit/io/**,benchtestkit/core/result.py,benchmarks/**
+alwaysApply: false
+---
+
+# Output & Result Schema
+
+When implementing result output, the CSV writer, or a parser, or when defining the run
+directory and metadata, follow
+[`docs/standards/result-schema.md`](../../docs/standards/result-schema.md).
+
+Key points: output is CSV only (no xlsx); tidy/long is the standard format, one file per
+`(benchmark, variant)`; stdout/stderr go to logs and structured measurements go to CSV, never mixed;
+metadata uses `run.json` / `meta.json`; regression compares by column name, with tolerances declared in config.

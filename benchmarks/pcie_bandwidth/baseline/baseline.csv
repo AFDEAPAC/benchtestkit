@@ -1,0 +1,17 @@
+run_id,benchmark,variant,params_json,metric,value,unit
+baseline,pcie_bandwidth,,"{""device_id"":0}",h2d_bandwidth,56.957,GB/s
+baseline,pcie_bandwidth,,"{""device_id"":0}",d2h_bandwidth,54.819,GB/s
+baseline,pcie_bandwidth,,"{""device_id"":1}",h2d_bandwidth,56.969,GB/s
+baseline,pcie_bandwidth,,"{""device_id"":1}",d2h_bandwidth,54.461,GB/s
+baseline,pcie_bandwidth,,"{""device_id"":2}",h2d_bandwidth,56.991,GB/s
+baseline,pcie_bandwidth,,"{""device_id"":2}",d2h_bandwidth,54.533,GB/s
+baseline,pcie_bandwidth,,"{""device_id"":3}",h2d_bandwidth,56.992,GB/s
+baseline,pcie_bandwidth,,"{""device_id"":3}",d2h_bandwidth,54.568,GB/s
+baseline,pcie_bandwidth,,"{""device_id"":4}",h2d_bandwidth,56.751,GB/s
+baseline,pcie_bandwidth,,"{""device_id"":4}",d2h_bandwidth,54.619,GB/s
+baseline,pcie_bandwidth,,"{""device_id"":5}",h2d_bandwidth,56.751,GB/s
+baseline,pcie_bandwidth,,"{""device_id"":5}",d2h_bandwidth,54.73,GB/s
+baseline,pcie_bandwidth,,"{""device_id"":6}",h2d_bandwidth,57.054,GB/s
+baseline,pcie_bandwidth,,"{""device_id"":6}",d2h_bandwidth,54.529,GB/s
+baseline,pcie_bandwidth,,"{""device_id"":7}",h2d_bandwidth,57.047,GB/s
+baseline,pcie_bandwidth,,"{""device_id"":7}",d2h_bandwidth,54.556,GB/s

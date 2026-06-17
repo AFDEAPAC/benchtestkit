@@ -1,0 +1,15 @@
+run_id,benchmark,variant,params_json,metric,value,unit
+baseline,peak_gemm,fp16,{},tflops,203.0,TFLOP/s
+baseline,peak_gemm,fp16,{},latency,1604.84,us
+baseline,peak_gemm,bf16,{},tflops,203.0,TFLOP/s
+baseline,peak_gemm,bf16,{},latency,51297.7,us
+baseline,peak_gemm,fp64,{},tflops,27.302,TFLOP/s
+baseline,peak_gemm,fp64,{},latency,172807.0,us
+baseline,peak_gemm,fp8,{},tflops,406.0,TFLOP/s
+baseline,peak_gemm,fp8,{},latency,25164.1,us
+baseline,peak_gemm,fp32,{},tflops,26.0,TFLOP/s
+baseline,peak_gemm,fp32,{},latency,43478.2,us
+baseline,peak_gemm,int8,{},tflops,406.0,TFLOP/s
+baseline,peak_gemm,int8,{},latency,9209.47,us
+baseline,peak_gemm,tf32,{},tflops,101.082,TFLOP/s
+baseline,peak_gemm,tf32,{},latency,8158.1,us

@@ -1,0 +1,28 @@
+# Keep the build context small and reproducible.
+
+# Local virtualenv, run outputs, and tooling caches.
+.venv/
+venv/
+runs/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Git metadata (the image builds from copied sources, not from git).
+.git/
+.gitignore
+
+# Native build artifacts: rebuilt inside the image.
+vendor/**/build/
+vendor/p2pBandwidthLatencyTest/p2pBandwidthLatencyTest
+vendor/babelstream-hip/hip-stream
+*.o
+
+# Cursor and skill files.
+.cursor/
+.cursorindexingignore
+docs/
+skills/

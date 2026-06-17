@@ -1,0 +1,17 @@
+# Global BenchtestKit configuration.
+#
+# Per-benchmark parameter matrices and tolerances live in each plugin's own
+# config (see benchmarks/_example/config.yaml). This file holds run-wide defaults.
+
+# Default regression backend. One of: none | local | kish.
+# Phasing out local regression in favour of an external data platform.
+regression_backend: none
+
+# Root directory for run outputs (git-ignored).
+runs_root: runs
+
+# Optional run-level context recorded into run.json when known.
+environment:
+  image: null
+  rocm_version: null
+  gpu: null

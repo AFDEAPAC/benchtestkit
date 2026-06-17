@@ -1,0 +1,15 @@
+run_id,benchmark,variant,params_json,metric,value,unit
+baseline,paged_attention,,"{""batch_size"":1,""block_size"":16,""head_dim"":128,""kv_head"":16,""kv_length"":8192,""q_head"":16,""q_length"":1}",latency,22.307,us
+baseline,paged_attention,,"{""batch_size"":1,""block_size"":16,""head_dim"":128,""kv_head"":32,""kv_length"":8192,""q_head"":32,""q_length"":1}",latency,35.132,us
+baseline,paged_attention,,"{""batch_size"":1,""block_size"":16,""head_dim"":128,""kv_head"":4,""kv_length"":8192,""q_head"":32,""q_length"":1}",latency,15.353,us
+baseline,paged_attention,,"{""batch_size"":64,""block_size"":16,""head_dim"":128,""kv_head"":4,""kv_length"":8192,""q_head"":32,""q_length"":1}",latency,283.276,us
+baseline,paged_attention,,"{""batch_size"":1,""block_size"":16,""head_dim"":128,""kv_head"":4,""kv_length"":8192,""q_head"":52,""q_length"":1}",latency,19.253,us
+baseline,paged_attention,,"{""batch_size"":64,""block_size"":16,""head_dim"":128,""kv_head"":4,""kv_length"":8192,""q_head"":52,""q_length"":1}",latency,474.724,us
+baseline,paged_attention,,"{""batch_size"":1,""block_size"":16,""head_dim"":128,""kv_head"":2,""kv_length"":8192,""q_head"":16,""q_length"":1}",latency,14.555,us
+baseline,paged_attention,,"{""batch_size"":64,""block_size"":16,""head_dim"":128,""kv_head"":2,""kv_length"":8192,""q_head"":16,""q_length"":1}",latency,147.82,us
+baseline,paged_attention,,"{""batch_size"":1,""block_size"":16,""head_dim"":128,""kv_head"":2,""kv_length"":8192,""q_head"":26,""q_length"":1}",latency,18.539,us
+baseline,paged_attention,,"{""batch_size"":64,""block_size"":16,""head_dim"":128,""kv_head"":2,""kv_length"":8192,""q_head"":26,""q_length"":1}",latency,245.008,us
+baseline,paged_attention,,"{""batch_size"":1,""block_size"":16,""head_dim"":128,""kv_head"":1,""kv_length"":8192,""q_head"":8,""q_length"":1}",latency,14.602,us
+baseline,paged_attention,,"{""batch_size"":64,""block_size"":16,""head_dim"":128,""kv_head"":1,""kv_length"":8192,""q_head"":8,""q_length"":1}",latency,78.671,us
+baseline,paged_attention,,"{""batch_size"":1,""block_size"":16,""head_dim"":128,""kv_head"":1,""kv_length"":8192,""q_head"":13,""q_length"":1}",latency,15.345,us
+baseline,paged_attention,,"{""batch_size"":64,""block_size"":16,""head_dim"":128,""kv_head"":1,""kv_length"":8192,""q_head"":13,""q_length"":1}",latency,128.665,us

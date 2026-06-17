@@ -1,0 +1,25 @@
+# GEMM throughput/latency sweep via hipblaslt-bench.
+#
+# The workload is preserved verbatim: for each dtype, run_gemm.sh sweeps the
+# M/N/K shapes in combination.csv. dtype is the result variant (one tidy CSV per
+# dtype); the gated metric is throughput (TFLOP/s).
+
+# Plugin identity; must match GemmBenchmark.name. Do not change.
+name: sustained_gemm
+
+# dtypes: data types to sweep; run_gemm.sh runs once per dtype and each becomes
+#   its own result variant (one tidy CSV per dtype). Add/remove to change the
+#   set; only i8/fp8/fp16/bf16/fp32 are understood by run_gemm.sh.
+dtypes: [i8, fp8, fp16, bf16, fp32]
+# combination_file: CSV of M,N,K rows (header row M,N,K) defining the shape
+#   sweep, resolved relative to this plugin dir. Point at another CSV to change
+#   the shapes.
+combination_file: combination.csv
+# flip: when true, swap M/N for small-batch (M==1) rows (legacy "-flip"
+#   behaviour). Leave false to sweep the shapes as written.
+flip: false
+
+regression:
+  tolerances:
+    # Higher-is-better factor (<1): a value below baseline*factor fails the gate.
+    tflops: 0.95

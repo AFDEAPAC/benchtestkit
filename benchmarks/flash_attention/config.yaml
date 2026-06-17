@@ -1,0 +1,20 @@
+# Flash-attention v2 forward throughput (flash-attn).
+#
+# The workload is preserved verbatim: benchmark_flash_attention.py sweeps its own
+# 78-point matrix (batch x seq x head config) and prints, per point, the forward
+# runtime (ms) and achieved throughput (TFLOP/s) for causal attention.
+
+# Plugin identity; must match FlashAttentionBenchmark.name. Do not change.
+name: flash_attention
+
+command:
+  # script: vendored workload, resolved relative to this plugin dir. The plugin
+  #   invokes it once; the 78-point sweep is defined inside the script, not here.
+  script: benchmark_flash_attention.py
+
+regression:
+  tolerances:
+    # Higher-is-better throughput (factor <1): a value below baseline*factor
+    # fails. Lower-is-better runtime is recorded but not gated. NOTE: no baseline
+    # ships yet (see baseline/README.md).
+    tflops: 0.95

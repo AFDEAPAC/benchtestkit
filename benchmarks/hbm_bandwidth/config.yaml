@@ -1,0 +1,25 @@
+# HBM bandwidth via BabelStream's HIP backend (hip-stream).
+#
+# The workload is preserved verbatim: a single hip-stream run reports per-kernel
+# (Copy/Mul/Add/Triad/Dot/Read/Write) sustained bandwidth in MBytes/sec.
+
+# Plugin identity; must match HbmBandwidthBenchmark.name. Do not change.
+name: hbm_bandwidth
+
+command:
+  # template: full command line. Placeholders {device}, {iterations}, {size} are
+  #   filled from the keys below. Override only to change flags (e.g. drop
+  #   --float for double precision).
+  template: "ROCR_VISIBLE_DEVICES={device} HIP_FORCE_DEV_KERNARG=1 hip-stream -n {iterations} -s {size} --float"
+  # device: GPU index made visible to hip-stream (ROCR_VISIBLE_DEVICES).
+  device: 6
+  # iterations: number of timed STREAM passes; higher = steadier averages.
+  iterations: 2000
+  # size: array size in elements (here 640 MiB of float). Must exceed cache to
+  #   measure true HBM bandwidth.
+  size: 671088640
+
+regression:
+  tolerances:
+    # Higher-is-better factor (<1): a value below baseline*factor fails the gate.
+    bandwidth: 0.95
