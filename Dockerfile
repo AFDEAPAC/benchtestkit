@@ -124,7 +124,7 @@ LABEL org.opencontainers.image.title="Benchtestkit on Ubuntu 22.04 with ROCm ${R
       org.opencontainers.image.created="${BUILD_DATE:-20260617}" \
       org.opencontainers.image.authors="Chen-Hao Ku <Bill.Ku@amd.com>" \
       org.opencontainers.image.vendor="DCGPU System Eng TWN, AMD Inc." \
-      org.opencontainers.image.source="https://github.com/maple52046/benchtestkit.git"
+      org.opencontainers.image.source="https://github.com/AFDEAPAC/benchtestkit.git"
 
 ## BenchtestKit + its remaining prerequisites.
 # Everything benchtestkit needs at run time is now present: torch/aiter
