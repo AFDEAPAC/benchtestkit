@@ -26,3 +26,6 @@ vendor/babelstream-hip/hip-stream
 .cursorindexingignore
 docs/
 skills/
+
+# Inventory files.
+inventory/
