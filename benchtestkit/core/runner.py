@@ -9,11 +9,16 @@ holds.
 
 from __future__ import annotations
 
+import time
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
 from benchtestkit.core.benchmark import RunContext
+from benchtestkit.core.progress import (
+    NullProgressReporter,
+    ProgressReporter,
+)
 from benchtestkit.core.registry import BenchmarkRegistry
 from benchtestkit.core.result import (
     BenchmarkMetadata,
@@ -73,6 +78,7 @@ class Runner:
         regression: RegressionResolver,
         metadata: RunMetadata,
         configs: Mapping[str, Mapping[str, Any]] | None = None,
+        reporter: ProgressReporter | None = None,
     ) -> None:
         """Initialise the runner.
 
@@ -83,12 +89,15 @@ class Runner:
             metadata: Run-level metadata; its ``run_id`` ties everything
                 together.
             configs: Resolved configuration per benchmark name.
+            reporter: Sink for progress narration; defaults to a no-op reporter
+                so a run stays silent unless a verbose reporter is injected.
         """
         self._registry = registry
         self._writer = writer
         self._regression = regression
         self._metadata = metadata
         self._configs = dict(configs or {})
+        self._reporter = reporter or NullProgressReporter()
 
     def run(self, names: Sequence[str]) -> RunResult:
         """Run the named benchmarks and return the aggregated result.
@@ -108,32 +117,49 @@ class Runner:
             KeyError: If a requested benchmark is not registered.
         """
         self._metadata.benchmarks = list(names)
+        total = len(names)
+        self._reporter.emit(
+            f"starting run {self._metadata.run_id}: "
+            f"{total} benchmark(s): {', '.join(names)}"
+        )
         results: list[BenchmarkRunResult] = []
-        for name in names:
-            results.append(self._run_one(name))
+        for position, name in enumerate(names, start=1):
+            results.append(self._run_one(name, position, total))
         self._writer.write_run(self._metadata)
         return RunResult(metadata=self._metadata, benchmarks=results)
 
-    def _run_one(self, name: str) -> BenchmarkRunResult:
+    def _run_one(
+        self,
+        name: str,
+        position: int,
+        total: int,
+    ) -> BenchmarkRunResult:
         """Execute a single benchmark, capturing any failure.
 
         Args:
             name: The benchmark name (must be registered).
+            position: 1-based index of this benchmark within the run.
+            total: Total number of benchmarks in the run.
 
         Returns:
             The per-benchmark result.
         """
         benchmark = self._registry.get(name)
+        self._reporter.emit(
+            f"[{position}/{total}] {name}: {benchmark.description}"
+        )
         output_dir = self._writer.prepare_benchmark_dir(name)
         context = RunContext(
             run_id=self._metadata.run_id,
             output_dir=output_dir,
             config=self._configs.get(name, {}),
+            reporter=self._reporter,
         )
         records: list[ResultRecord] = []
         command = ""
         exit_code = 0
         status = "ok"
+        started = time.monotonic()
         try:
             benchmark.build(context)
             raw = benchmark.run(context)
@@ -153,6 +179,11 @@ class Runner:
             parameter_source=str(self._configs.get(name, {}).get("name", name)),
             status=status,
             exit_code=exit_code,
+        )
+        elapsed = time.monotonic() - started
+        self._reporter.emit(
+            f"[{position}/{total}] {name}: {status} "
+            f"({len(records)} records) in {elapsed:.1f}s"
         )
         self._writer.write_benchmark(metadata, records)
         outcome = self._regression(name).compare(records)

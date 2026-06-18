@@ -9,11 +9,17 @@ plugin discovery.
 
 from __future__ import annotations
 
+import time
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 
 from benchtestkit.core import process
 from benchtestkit.core.benchmark import RawOutput, RunContext
+
+# A long shell command (e.g. an mpirun template with an inline #BTK marker)
+# would wrap the terminal and bury the step count; truncate the echoed preview
+# while the full command still lands verbatim in the metadata/logs.
+_COMMAND_PREVIEW_LIMIT = 100
 
 
 @dataclass(frozen=True)
@@ -49,14 +55,24 @@ def run_steps(
     err_chunks: list[str] = []
     commands: list[str] = []
     exit_code = 0
+    total = len(steps)
     for index, step in enumerate(steps):
+        position = index + 1
+        context.reporter.emit(
+            f"  step {position}/{total}: {_preview(step.command)}"
+        )
         step_out = context.output_dir / f".step{index}.out"
         step_err = context.output_dir / f".step{index}.err"
+        started = time.monotonic()
         code = process.run_command(
             step.command,
             step_out,
             step_err,
             env=dict(step.env) or None,
+        )
+        elapsed = time.monotonic() - started
+        context.reporter.emit(
+            f"  step {position}/{total}: done (exit {code}) in {elapsed:.1f}s"
         )
         out_chunks.append(step_out.read_text(encoding="utf-8"))
         err_chunks.append(step_err.read_text(encoding="utf-8"))
@@ -74,3 +90,19 @@ def run_steps(
         exit_code=exit_code,
         command=" && ".join(commands),
     )
+
+
+def _preview(command: str) -> str:
+    """Shorten a command to a single, terminal-friendly progress line.
+
+    Args:
+        command: The full shell command.
+
+    Returns:
+        The command collapsed to one line and truncated with an ellipsis when
+        it exceeds the preview limit.
+    """
+    single_line = " ".join(command.split())
+    if len(single_line) <= _COMMAND_PREVIEW_LIMIT:
+        return single_line
+    return f"{single_line[:_COMMAND_PREVIEW_LIMIT]}..."
