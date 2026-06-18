@@ -8,10 +8,14 @@ from __future__ import annotations
 
 import abc
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from benchtestkit.core.progress import (
+    NullProgressReporter,
+    ProgressReporter,
+)
 from benchtestkit.core.result import ResultRecord
 
 
@@ -40,11 +44,14 @@ class RunContext:
         run_id: Identifier of the current run.
         output_dir: Directory the benchmark writes its logs/results into.
         config: Resolved benchmark configuration (parameter matrix, tolerances).
+        reporter: Sink for progress messages; defaults to a no-op reporter so
+            callers (and tests) that do not care about progress stay silent.
     """
 
     run_id: str
     output_dir: Path
     config: Mapping[str, Any]
+    reporter: ProgressReporter = field(default_factory=NullProgressReporter)
 
 
 class Benchmark(abc.ABC):

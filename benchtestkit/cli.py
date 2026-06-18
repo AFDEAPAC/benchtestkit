@@ -14,10 +14,12 @@ from pathlib import Path
 
 from benchtestkit import __version__
 from benchtestkit.core import environment, registry
+from benchtestkit.core.progress import Verbosity
 from benchtestkit.core.result import RunMetadata
 from benchtestkit.core.runner import RegressionResolver, Runner
 from benchtestkit.io import config as config_io
 from benchtestkit.io import paths
+from benchtestkit.io.progress import make_reporter
 from benchtestkit.io.writers import FileResultWriter
 from benchtestkit.regression.base import RegressionBackend
 from benchtestkit.regression.kish import KishRegressionBackend
@@ -107,6 +109,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
         regression=_build_resolver(args.regression),
         metadata=metadata,
         configs=configs,
+        reporter=make_reporter(args.verbosity),
     )
     result = runner.run(names)
     print(render_summary(result))
@@ -143,6 +146,24 @@ def build_parser() -> argparse.ArgumentParser:
         "--regression",
         choices=_REGRESSION_CHOICES,
         default="none",
+    )
+    verbosity = run_parser.add_mutually_exclusive_group()
+    verbosity.add_argument(
+        "-v",
+        "--verbose",
+        dest="verbosity",
+        action="store_const",
+        const=Verbosity.VERBOSE,
+        default=Verbosity.VERBOSE,
+        help="Narrate each benchmark and step as it runs (default).",
+    )
+    verbosity.add_argument(
+        "-q",
+        "--quiet",
+        dest="verbosity",
+        action="store_const",
+        const=Verbosity.SILENT,
+        help="Suppress progress; print only the final summary.",
     )
     run_parser.set_defaults(func=_cmd_run)
     return parser
