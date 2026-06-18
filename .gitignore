@@ -26,3 +26,6 @@ vendor/babelstream-hip/hip-stream
 *-hip-amdgcn-amd-amdhsa-*
 
 docs/plans/manuscripts/*.md 
+
+# Inventory files.
+inventory/
