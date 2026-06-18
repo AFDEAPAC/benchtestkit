@@ -44,6 +44,13 @@ tests/             # unit tests for parsers, regression, etc.
 runs/              # benchmark outputs (git-ignored)
 ```
 
+## Contributing
+
+BenchtestKit uses a fork + pull request workflow with a strictly linear history
+(every change lands via **Rebase and merge**). See
+[`CONTRIBUTING.md`](CONTRIBUTING.md) for the full fork / branch / rebase / PR
+flow.
+
 ## Standards
 
 Contributors must follow the project standards under
